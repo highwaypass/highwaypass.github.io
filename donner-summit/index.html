@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-80 Cameras + CMS: Colfax to Truckee</title>
-  <meta name="description" content="Live traffic cameras, message signs and chain-control status on I-80 over Donner Summit (CA, 7,239 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Donner Pass Road Conditions, Cameras &amp; Chain Control · I-80</title>
+  <meta name="description" content="Live I-80 Donner Pass cameras, signs and chain control, Colfax to Truckee (CA), 7,239 ft. Also called Donner Summit. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/donner-summit/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
-  <meta property="og:title" content="Donner Summit (I-80, CA): live road conditions">
-  <meta property="og:description" content="Live traffic cameras, message signs and chain-control status on I-80 over Donner Summit (CA, 7,239 ft).">
+  <meta property="og:site_name" content="Highway Pass Conditions">
+  <meta property="og:title" content="Donner Pass (I-80, CA): live road conditions">
+  <meta property="og:description" content="Live I-80 Donner Pass cameras, signs and chain control, Colfax to Truckee (CA), 7,239 ft. Also called Donner Summit. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/donner-summit/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Donner Pass","item":"https://highwaypass.github.io/donner-summit/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Donner Pass Road Conditions, Cameras & Chain Control · I-80","url":"https://highwaypass.github.io/donner-summit/","description":"Live I-80 Donner Pass cameras, signs and chain control, Colfax to Truckee (CA), 7,239 ft. Also called Donner Summit. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Donner Summit (I-80)","geo":{"@type":"GeoCoordinates","latitude":39.34,"longitude":-120.34}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-80 Eastbound / Westbound: Colfax to Truckee</h1>
+        <div class="heroText">
+          <h1>Donner Pass <span class="h1Route">I-80 · CA</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on I-80 from Colfax to Truckee, in road order. Summit 7,239 ft. Also called Donner Summit.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Donner Pass</h2>
+      <p>Donner Summit carries I-80 over the Sierra Nevada at 7,239 ft, between Sacramento and Reno. Caltrans posts R1–R3 chain controls here in most winter storms, and the road closes in the worst of them.</p>
+      <p>How often chain control is posted: most winter storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Colfax</li><li>Gold Run</li><li>Dutch Flat</li><li>Baxter</li><li>Whitmore Grade</li><li>Blue Canyon</li><li>Cisco Grove</li><li>Kingvale</li><li>Soda Springs</li><li>Castle Peak</li><li>Donner Summit</li><li>Donner Lake</li><li>Truckee</li><li>Hwy 89 Jct</li><li>CA-267 Jct</li><li>Truckee Scales</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../black-butte-summit/">Black Butte Summit</a> <span class="nearMeta">I-5 · CA</span></li>
+        <li><a href="../siskiyou-summit/">Siskiyou Pass</a> <span class="nearMeta">I-5 · OR</span></li>
+        <li><a href="../emigrant-pass/">Emigrant Pass</a> <span class="nearMeta">I-80 · NV</span></li>
+        <li><a href="../pequop-summit/">Pequop Summit</a> <span class="nearMeta">I-80 · NV</span></li>
+        <li><a href="../parleys-summit/">Parleys Summit</a> <span class="nearMeta">I-80 · UT</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -68,7 +90,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-80 Cameras + CMS: Colfax to Truckee","heading":"I-80 Eastbound / Westbound: Colfax to Truckee","route":"I-80","axis":"lon","order":"asc","bbox":{"minLat":39.08,"maxLat":39.56,"minLon":-120.96,"maxLon":-120.12},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST"],"tokens":["EB","E/B","EAST","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST"],"tokens":["WB","W/B","WEST","WESTBOUND"]}},"landmarks":[{"name":"Colfax","hint":"S Canyon Way","lon":-120.9494},{"name":"Gold Run","hint":"Placer Hills Rd","lon":-120.8633},{"name":"Dutch Flat","hint":"Dutch Flat Rd","lon":-120.8361},{"name":"Baxter","hint":"Baxter / Emigrant Gap","lon":-120.7703},{"name":"Whitmore Grade","hint":"Whitmore / Eagle Lakes","lon":-120.7196},{"name":"Blue Canyon","hint":"Nyack Rd","lon":-120.706},{"name":"Cisco Grove","hint":"Eagle Lakes Rd","lon":-120.5435},{"name":"Kingvale","hint":"Kingvale Rd","lon":-120.4394},{"name":"Soda Springs","hint":"Soda Springs Rd","lon":-120.3896},{"name":"Castle Peak","hint":"Castle Peak Rd","lon":-120.3556},{"name":"Donner Summit","hint":"Summit","lon":-120.3477},{"name":"Donner Lake","hint":"Donner Pass Rd","lon":-120.2854},{"name":"Truckee","hint":"Downtown / Donner Park","lon":-120.2241},{"name":"Hwy 89 Jct","hint":"Northstar / Tahoe","lon":-120.2074},{"name":"CA-267 Jct","hint":"Northstar / Brockway","lon":-120.1683},{"name":"Truckee Scales","hint":"Agricultural Inspection","lon":-120.1301}],"sources":[{"type":"caltrans","districts":[3],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans QuickMap","url":"https://quickmap.dot.ca.gov/"},{"label":"Caltrans road conditions (I-80)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=80"}]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-80 Eastbound / Westbound: Colfax to Truckee","route":"I-80","axis":"lon","order":"asc","bbox":{"minLat":39.08,"maxLat":39.56,"minLon":-120.96,"maxLon":-120.12},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST"],"tokens":["EB","E/B","EAST","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST"],"tokens":["WB","W/B","WEST","WESTBOUND"]}},"landmarks":[{"name":"Colfax","hint":"S Canyon Way","lon":-120.9494},{"name":"Gold Run","hint":"Placer Hills Rd","lon":-120.8633},{"name":"Dutch Flat","hint":"Dutch Flat Rd","lon":-120.8361},{"name":"Baxter","hint":"Baxter / Emigrant Gap","lon":-120.7703},{"name":"Whitmore Grade","hint":"Whitmore / Eagle Lakes","lon":-120.7196},{"name":"Blue Canyon","hint":"Nyack Rd","lon":-120.706},{"name":"Cisco Grove","hint":"Eagle Lakes Rd","lon":-120.5435},{"name":"Kingvale","hint":"Kingvale Rd","lon":-120.4394},{"name":"Soda Springs","hint":"Soda Springs Rd","lon":-120.3896},{"name":"Castle Peak","hint":"Castle Peak Rd","lon":-120.3556},{"name":"Donner Summit","hint":"Summit","lon":-120.3477},{"name":"Donner Lake","hint":"Donner Pass Rd","lon":-120.2854},{"name":"Truckee","hint":"Downtown / Donner Park","lon":-120.2241},{"name":"Hwy 89 Jct","hint":"Northstar / Tahoe","lon":-120.2074},{"name":"CA-267 Jct","hint":"Northstar / Brockway","lon":-120.1683},{"name":"Truckee Scales","hint":"Agricultural Inspection","lon":-120.1301}],"sources":[{"type":"caltrans","districts":[3],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans QuickMap","url":"https://quickmap.dot.ca.gov/"},{"label":"Caltrans road conditions (I-80)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=80"}]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>

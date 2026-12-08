@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-15 Cameras + CMS: Devore to Victorville</title>
-  <meta name="description" content="Live traffic cameras, message signs and chain-control status on I-15 over Cajon Pass (CA, 4,190 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Cajon Pass Road Conditions, Cameras &amp; Chain Control · I-15</title>
+  <meta name="description" content="Live I-15 Cajon Pass cameras, signs and chain control, Devore to Victorville (CA), 4,190 ft. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/cajon-pass/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
+  <meta property="og:site_name" content="Highway Pass Conditions">
   <meta property="og:title" content="Cajon Pass (I-15, CA): live road conditions">
-  <meta property="og:description" content="Live traffic cameras, message signs and chain-control status on I-15 over Cajon Pass (CA, 4,190 ft).">
+  <meta property="og:description" content="Live I-15 Cajon Pass cameras, signs and chain control, Devore to Victorville (CA), 4,190 ft. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/cajon-pass/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Cajon Pass","item":"https://highwaypass.github.io/cajon-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Cajon Pass Road Conditions, Cameras & Chain Control · I-15","url":"https://highwaypass.github.io/cajon-pass/","description":"Live I-15 Cajon Pass cameras, signs and chain control, Devore to Victorville (CA), 4,190 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Cajon Pass (I-15)","geo":{"@type":"GeoCoordinates","latitude":34.32,"longitude":-117.44}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-15 Southbound / Northbound: Devore to Victorville (Cajon Pass)</h1>
+        <div class="heroText">
+          <h1>Cajon Pass <span class="h1Route">I-15 · CA</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on I-15 from Devore to Victorville, in road order. Summit 4,190 ft.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Cajon Pass</h2>
+      <p>Cajon Pass carries I-15 between the San Gabriel and San Bernardino Mountains at 4,190 ft, linking the Inland Empire with Victorville and the High Desert. Caltrans posts chain controls here a few times a season.</p>
+      <p>How often chain control is posted: a few times a season.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Bear Valley Rd</li><li>Main St</li><li>US-395</li><li>Oak Hill Rd</li><li>Brake check area</li><li>SR-138</li><li>Cleghorn Rd</li><li>Kenwood Ave</li><li>Glen Helen Pkwy</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../tejon-pass/">Grapevine (Tejon Pass)</a> <span class="nearMeta">I-5 · CA</span></li>
+        <li><a href="../donner-summit/">Donner Pass</a> <span class="nearMeta">I-80 · CA</span></li>
+        <li><a href="../emigrant-pass/">Emigrant Pass</a> <span class="nearMeta">I-80 · NV</span></li>
+        <li><a href="../pequop-summit/">Pequop Summit</a> <span class="nearMeta">I-80 · NV</span></li>
+        <li><a href="../parleys-summit/">Parleys Summit</a> <span class="nearMeta">I-80 · UT</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -68,7 +90,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-15 Cameras + CMS: Devore to Victorville","heading":"I-15 Southbound / Northbound: Devore to Victorville (Cajon Pass)","route":"I-15","axis":"lat","order":"desc","bbox":{"minLat":34.195,"maxLat":34.48,"minLon":-117.5,"maxLon":-117.33},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"Bear Valley Rd","hint":"Victorville","lat":34.4703,"lon":-117.347},{"name":"Main St","hint":"Hesperia","lat":34.4266,"lon":-117.3798},{"name":"US-395","hint":"Ranchero Rd · truck scales","lat":34.3976,"lon":-117.4023},{"name":"Oak Hill Rd","hint":"Cajon summit · 4,190 ft","lat":34.3632,"lon":-117.4321},{"name":"Brake check area","hint":"SB brake check · runaway ramp","lat":34.345,"lon":-117.462},{"name":"SR-138","hint":"Cajon Junction","lat":34.3128,"lon":-117.4755},{"name":"Cleghorn Rd","hint":"Lower Cajon Canyon","lat":34.2899,"lon":-117.4518},{"name":"Kenwood Ave","hint":"Devore","lat":34.2379,"lon":-117.4251},{"name":"Glen Helen Pkwy","hint":"I-215 split","lat":34.2029,"lon":-117.415}],"sources":[{"type":"caltrans","districts":[8],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (I-15)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=15"}]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-15 Southbound / Northbound: Devore to Victorville (Cajon Pass)","route":"I-15","axis":"lat","order":"desc","bbox":{"minLat":34.195,"maxLat":34.48,"minLon":-117.5,"maxLon":-117.33},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"Bear Valley Rd","hint":"Victorville","lat":34.4703,"lon":-117.347},{"name":"Main St","hint":"Hesperia","lat":34.4266,"lon":-117.3798},{"name":"US-395","hint":"Ranchero Rd · truck scales","lat":34.3976,"lon":-117.4023},{"name":"Oak Hill Rd","hint":"Cajon summit · 4,190 ft","lat":34.3632,"lon":-117.4321},{"name":"Brake check area","hint":"SB brake check · runaway ramp","lat":34.345,"lon":-117.462},{"name":"SR-138","hint":"Cajon Junction","lat":34.3128,"lon":-117.4755},{"name":"Cleghorn Rd","hint":"Lower Cajon Canyon","lat":34.2899,"lon":-117.4518},{"name":"Kenwood Ave","hint":"Devore","lat":34.2379,"lon":-117.4251},{"name":"Glen Helen Pkwy","hint":"I-215 split","lat":34.2029,"lon":-117.415}],"sources":[{"type":"caltrans","districts":[8],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (I-15)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=15"}]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>

@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-70 Cameras + Signs: Vail to Silverthorne</title>
-  <meta name="description" content="Live traffic cameras, message signs and chain-control status on I-70 over Vail Pass (CO, 10,662 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Vail Pass Road Conditions, Cameras &amp; Chain Law · I-70</title>
+  <meta name="description" content="Live I-70 Vail Pass cameras, signs and chain law, Vail to Silverthorne (CO), 10,662 ft. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/vail-pass/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
+  <meta property="og:site_name" content="Highway Pass Conditions">
   <meta property="og:title" content="Vail Pass (I-70, CO): live road conditions">
-  <meta property="og:description" content="Live traffic cameras, message signs and chain-control status on I-70 over Vail Pass (CO, 10,662 ft).">
+  <meta property="og:description" content="Live I-70 Vail Pass cameras, signs and chain law, Vail to Silverthorne (CO), 10,662 ft. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/vail-pass/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Vail Pass","item":"https://highwaypass.github.io/vail-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Vail Pass Road Conditions, Cameras & Chain Law · I-70","url":"https://highwaypass.github.io/vail-pass/","description":"Live I-70 Vail Pass cameras, signs and chain law, Vail to Silverthorne (CO), 10,662 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Vail Pass (I-70)","geo":{"@type":"GeoCoordinates","latitude":39.53,"longitude":-106.22}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-70 Eastbound / Westbound: Vail to Silverthorne (Vail Pass)</h1>
+        <div class="heroText">
+          <h1>Vail Pass <span class="h1Route">I-70 · CO</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on I-70 from Vail to Silverthorne, in road order. Summit 10,662 ft.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Vail Pass</h2>
+      <p>Vail Pass carries I-70 over the Gore Range at 10,662 ft, between Vail and Copper Mountain. CDOT activates the Colorado Traction Law and Chain Law here in most winter storms.</p>
+      <p>How often chain control is posted: most winter storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>West Vail</li><li>Vail</li><li>East Vail</li><li>Vail Pass, west side</li><li>Vail Pass Summit</li><li>Copper Mountain</li><li>Frisco</li><li>Silverthorne</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../eisenhower-tunnel/">Eisenhower Tunnel</a> <span class="nearMeta">I-70 · CO</span></li>
+        <li><a href="../monument-hill/">Monument Hill</a> <span class="nearMeta">I-25 · CO</span></li>
+        <li><a href="../sherman-summit/">Sherman Summit</a> <span class="nearMeta">I-80 · WY</span></li>
+        <li><a href="../elk-mountain/">Elk Mountain</a> <span class="nearMeta">I-80 · WY</span></li>
+        <li><a href="../raton-pass/">Raton Pass</a> <span class="nearMeta">I-25 · CO/NM</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -69,7 +91,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-70 Cameras + Signs: Vail to Silverthorne","heading":"I-70 Eastbound / Westbound: Vail to Silverthorne (Vail Pass)","route":"I-70","axis":"lon","order":"asc","bbox":{"minLat":39.48,"maxLat":39.67,"minLon":-106.45,"maxLon":-106.05},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"West Vail","hint":"Exit 173","lat":39.6242,"lon":-106.4249},{"name":"Vail","hint":"Exit 176 · Vail Rd","lat":39.6449,"lon":-106.3774},{"name":"East Vail","hint":"Exit 180","lat":39.6433,"lon":-106.3057},{"name":"Vail Pass, west side","hint":"Chain stations MP 183–185","lat":39.604,"lon":-106.2726},{"name":"Vail Pass Summit","hint":"Exit 190 · 10,662 ft","lat":39.5313,"lon":-106.2166},{"name":"Copper Mountain","hint":"Exit 195 · CO 91","lat":39.5064,"lon":-106.1479},{"name":"Frisco","hint":"Exit 201","lat":39.5771,"lon":-106.1117},{"name":"Silverthorne","hint":"Exit 205 · US 6 / CO 9","lat":39.6246,"lon":-106.0717}],"sources":[{"type":"cotrip","route":"I-70","cctv":true,"cms":true,"chains":true}],"links":[{"label":"Continue east: Eisenhower Tunnel (Silverthorne to Idaho Springs)","url":"../eisenhower-tunnel/"},{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-70 Eastbound / Westbound: Vail to Silverthorne (Vail Pass)","route":"I-70","axis":"lon","order":"asc","bbox":{"minLat":39.48,"maxLat":39.67,"minLon":-106.45,"maxLon":-106.05},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"West Vail","hint":"Exit 173","lat":39.6242,"lon":-106.4249},{"name":"Vail","hint":"Exit 176 · Vail Rd","lat":39.6449,"lon":-106.3774},{"name":"East Vail","hint":"Exit 180","lat":39.6433,"lon":-106.3057},{"name":"Vail Pass, west side","hint":"Chain stations MP 183–185","lat":39.604,"lon":-106.2726},{"name":"Vail Pass Summit","hint":"Exit 190 · 10,662 ft","lat":39.5313,"lon":-106.2166},{"name":"Copper Mountain","hint":"Exit 195 · CO 91","lat":39.5064,"lon":-106.1479},{"name":"Frisco","hint":"Exit 201","lat":39.5771,"lon":-106.1117},{"name":"Silverthorne","hint":"Exit 205 · US 6 / CO 9","lat":39.6246,"lon":-106.0717}],"sources":[{"type":"cotrip","route":"I-70","cctv":true,"cms":true,"chains":true}],"links":[{"label":"Continue east: Eisenhower Tunnel (Silverthorne to Idaho Springs)","url":"../eisenhower-tunnel/"},{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>

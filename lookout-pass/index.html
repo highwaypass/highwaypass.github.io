@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-90 Cameras: Wallace to Taft</title>
-  <meta name="description" content="Live traffic cameras on I-90 over Lookout Pass (ID/MT, 4,710 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Lookout Pass Cameras &amp; Road Conditions · I-90 ID/MT</title>
+  <meta name="description" content="Live I-90 Lookout Pass cameras, Wallace, ID to Taft, MT, 4,710 ft. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/lookout-pass/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
+  <meta property="og:site_name" content="Highway Pass Conditions">
   <meta property="og:title" content="Lookout Pass (I-90, ID/MT): live cameras">
-  <meta property="og:description" content="Live traffic cameras on I-90 over Lookout Pass (ID/MT, 4,710 ft).">
+  <meta property="og:description" content="Live I-90 Lookout Pass cameras, Wallace, ID to Taft, MT, 4,710 ft. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/lookout-pass/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Lookout Pass","item":"https://highwaypass.github.io/lookout-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Lookout Pass Cameras & Road Conditions · I-90 ID/MT","url":"https://highwaypass.github.io/lookout-pass/","description":"Live I-90 Lookout Pass cameras, Wallace, ID to Taft, MT, 4,710 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Lookout Pass (I-90)","geo":{"@type":"GeoCoordinates","latitude":47.46,"longitude":-115.7}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-90 Eastbound / Westbound: Wallace, ID to Taft, MT (Lookout Pass)</h1>
+        <div class="heroText">
+          <h1>Lookout Pass <span class="h1Route">I-90 · ID/MT</span></h1>
+          <p class="subtitle">Live traffic cameras on I-90 from Wallace, ID to Taft, MT, in road order. Summit 4,710 ft.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Lookout Pass</h2>
+      <p>Lookout Pass carries I-90 over the Bitterroot Range at 4,710 ft, on the Idaho–Montana line between Wallace and Taft. ITD posts chain-up requirements for trucks on the Idaho side a few times a season.</p>
+      <p>How often chain control is posted: a few times a season.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Wallace</li><li>Lookout Pass</li><li>Taft</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../fourth-of-july-pass/">Fourth of July Pass</a> <span class="nearMeta">I-90 · ID</span></li>
+        <li><a href="../blue-mountains/">Blue Mountains</a> <span class="nearMeta">I-84 · OR</span></li>
+        <li><a href="../snoqualmie-pass/">Snoqualmie Pass</a> <span class="nearMeta">I-90 · WA</span></li>
+        <li><a href="../pequop-summit/">Pequop Summit</a> <span class="nearMeta">I-80 · NV</span></li>
+        <li><a href="../emigrant-pass/">Emigrant Pass</a> <span class="nearMeta">I-80 · NV</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -69,7 +91,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-90 Cameras: Wallace to Taft","heading":"I-90 Eastbound / Westbound: Wallace, ID to Taft, MT (Lookout Pass)","route":"I-90","axis":"lon","order":"asc","bbox":{"minLat":47.38,"maxLat":47.5,"minLon":-115.95,"maxLon":-115.55},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Wallace","hint":"Idaho","lat":47.4745,"lon":-115.906},{"name":"Lookout Pass","hint":"ID/MT line · 4,710 ft","lat":47.4573,"lon":-115.6945},{"name":"Taft","hint":"Montana · Exit 5","lat":47.4189,"lon":-115.5933}],"sources":[{"type":"static","label":"Idaho 511 cameras","origin":"https://511.idaho.gov/map/mapIcons/Cameras","checkedOn":"2026-11-24","note":"7 I-90 cameras inside the page area; titles and image ids come from each camera's map tooltip.","cameras":[{"title":"I-90 Wallace (view 1)","image":"https://511.idaho.gov/map/Cctv/521","lat":47.4745,"lon":-115.906,"side":"both"},{"title":"I-90 Wallace (view 2)","image":"https://511.idaho.gov/map/Cctv/522","lat":47.4745,"lon":-115.906,"side":"both"},{"title":"I-90 Wallace (view 3)","image":"https://511.idaho.gov/map/Cctv/523","lat":47.4745,"lon":-115.906,"side":"both"},{"title":"I-90 Lookout Pass MT","image":"https://511.idaho.gov/map/Cctv/517","lat":47.4545,"lon":-115.695,"side":"both"},{"title":"I-90 Lookout Pass (view 1)","image":"https://511.idaho.gov/map/Cctv/518","lat":47.4611,"lon":-115.694,"side":"both"},{"title":"I-90 Lookout Pass (view 2)","image":"https://511.idaho.gov/map/Cctv/519","lat":47.4611,"lon":-115.694,"side":"both"},{"title":"I-90 Lookout Pass (view 3)","image":"https://511.idaho.gov/map/Cctv/520","lat":47.4611,"lon":-115.694,"side":"both"}],"snapshot":{"provider":"ibi","host":"511.idaho.gov","route":"I-90"}},{"type":"static","label":"MDT cameras","origin":"https://mt.cdn.iteris-atis.com/geojson/icons/metadata/icons.rwis.geojson","checkedOn":"2026-11-24","note":"9 MDT I-90 cameras inside the page area, mostly on weather stations; they're placed at the station.","cameras":[{"title":"Lookout Pass – East","image":"https://mt.cdn.iteris-atis.com/rwis_images/150000-00-01.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – East Corner","image":"https://mt.cdn.iteris-atis.com/rwis_images/150001-00-02.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – Overpass Deck","image":"https://mt.cdn.iteris-atis.com/rwis_images/150002-00-03.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – Roadway","image":"https://mt.cdn.iteris-atis.com/rwis_images/150003-00-04.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – West","image":"https://mt.cdn.iteris-atis.com/rwis_images/150004-00-05.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Taft – Roadway","image":"https://mt.cdn.iteris-atis.com/rwis_images/150152-00-03.jpg","lat":47.418887,"lon":-115.593345,"side":"both"},{"title":"Taft – Southeast","image":"https://mt.cdn.iteris-atis.com/rwis_images/150150-00-01.jpg","lat":47.418887,"lon":-115.593345,"side":"both"},{"title":"Taft – Southeast Curve","image":"https://mt.cdn.iteris-atis.com/rwis_images/150151-00-02.jpg","lat":47.418887,"lon":-115.593345,"side":"both"},{"title":"Taft – West","image":"https://mt.cdn.iteris-atis.com/rwis_images/150153-00-04.jpg","lat":47.418887,"lon":-115.593345,"side":"both"}],"snapshot":{"provider":"mdt","route":"I-90"}}],"links":[]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-90 Eastbound / Westbound: Wallace, ID to Taft, MT (Lookout Pass)","route":"I-90","axis":"lon","order":"asc","bbox":{"minLat":47.38,"maxLat":47.5,"minLon":-115.95,"maxLon":-115.55},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Wallace","hint":"Idaho","lat":47.4745,"lon":-115.906},{"name":"Lookout Pass","hint":"ID/MT line · 4,710 ft","lat":47.4573,"lon":-115.6945},{"name":"Taft","hint":"Montana · Exit 5","lat":47.4189,"lon":-115.5933}],"sources":[{"type":"static","label":"Idaho 511 cameras","origin":"https://511.idaho.gov/map/mapIcons/Cameras","checkedOn":"2026-11-24","note":"7 I-90 cameras inside the page area; titles and image ids come from each camera's map tooltip.","cameras":[{"title":"I-90 Wallace (view 1)","image":"https://511.idaho.gov/map/Cctv/521","lat":47.4745,"lon":-115.906,"side":"both"},{"title":"I-90 Wallace (view 2)","image":"https://511.idaho.gov/map/Cctv/522","lat":47.4745,"lon":-115.906,"side":"both"},{"title":"I-90 Wallace (view 3)","image":"https://511.idaho.gov/map/Cctv/523","lat":47.4745,"lon":-115.906,"side":"both"},{"title":"I-90 Lookout Pass MT","image":"https://511.idaho.gov/map/Cctv/517","lat":47.4545,"lon":-115.695,"side":"both"},{"title":"I-90 Lookout Pass (view 1)","image":"https://511.idaho.gov/map/Cctv/518","lat":47.4611,"lon":-115.694,"side":"both"},{"title":"I-90 Lookout Pass (view 2)","image":"https://511.idaho.gov/map/Cctv/519","lat":47.4611,"lon":-115.694,"side":"both"},{"title":"I-90 Lookout Pass (view 3)","image":"https://511.idaho.gov/map/Cctv/520","lat":47.4611,"lon":-115.694,"side":"both"}],"snapshot":{"provider":"ibi","host":"511.idaho.gov","route":"I-90"}},{"type":"static","label":"MDT cameras","origin":"https://mt.cdn.iteris-atis.com/geojson/icons/metadata/icons.rwis.geojson","checkedOn":"2026-11-24","note":"9 MDT I-90 cameras inside the page area, mostly on weather stations; they're placed at the station.","cameras":[{"title":"Lookout Pass – East","image":"https://mt.cdn.iteris-atis.com/rwis_images/150000-00-01.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – East Corner","image":"https://mt.cdn.iteris-atis.com/rwis_images/150001-00-02.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – Overpass Deck","image":"https://mt.cdn.iteris-atis.com/rwis_images/150002-00-03.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – Roadway","image":"https://mt.cdn.iteris-atis.com/rwis_images/150003-00-04.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Lookout Pass – West","image":"https://mt.cdn.iteris-atis.com/rwis_images/150004-00-05.jpg","lat":47.453573,"lon":-115.695059,"side":"both"},{"title":"Taft – Roadway","image":"https://mt.cdn.iteris-atis.com/rwis_images/150152-00-03.jpg","lat":47.418887,"lon":-115.593345,"side":"both"},{"title":"Taft – Southeast","image":"https://mt.cdn.iteris-atis.com/rwis_images/150150-00-01.jpg","lat":47.418887,"lon":-115.593345,"side":"both"},{"title":"Taft – Southeast Curve","image":"https://mt.cdn.iteris-atis.com/rwis_images/150151-00-02.jpg","lat":47.418887,"lon":-115.593345,"side":"both"},{"title":"Taft – West","image":"https://mt.cdn.iteris-atis.com/rwis_images/150153-00-04.jpg","lat":47.418887,"lon":-115.593345,"side":"both"}],"snapshot":{"provider":"mdt","route":"I-90"}}],"links":[]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>

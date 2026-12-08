@@ -634,7 +634,7 @@
   const updateCamera = (h, item, token) => {
     const url = withCacheBuster(item.image, token);
     h.title.textContent = item.title;
-    h.img.alt = item.title;
+    h.img.alt = `${item.title}, ${SEG.route} traffic camera`;
     h.link.href = url;
     h.link.setAttribute("aria-label", `Open full image: ${item.title}`);
     dirBadge(h.badge, item);

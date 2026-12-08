@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-70 Cameras + Signs: Silverthorne to Idaho Springs</title>
-  <meta name="description" content="Live traffic cameras, message signs and chain-control status on I-70 over Eisenhower Tunnel (CO, 11,158 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Eisenhower Tunnel Road Conditions &amp; Cameras · I-70 CO</title>
+  <meta name="description" content="Live I-70 Eisenhower Tunnel cameras, signs and chain law, Silverthorne to Idaho Springs (CO), 11,158 ft. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/eisenhower-tunnel/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
+  <meta property="og:site_name" content="Highway Pass Conditions">
   <meta property="og:title" content="Eisenhower Tunnel (I-70, CO): live road conditions">
-  <meta property="og:description" content="Live traffic cameras, message signs and chain-control status on I-70 over Eisenhower Tunnel (CO, 11,158 ft).">
+  <meta property="og:description" content="Live I-70 Eisenhower Tunnel cameras, signs and chain law, Silverthorne to Idaho Springs (CO), 11,158 ft. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/eisenhower-tunnel/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Eisenhower Tunnel","item":"https://highwaypass.github.io/eisenhower-tunnel/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Eisenhower Tunnel Road Conditions & Cameras · I-70 CO","url":"https://highwaypass.github.io/eisenhower-tunnel/","description":"Live I-70 Eisenhower Tunnel cameras, signs and chain law, Silverthorne to Idaho Springs (CO), 11,158 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Eisenhower Tunnel (I-70)","geo":{"@type":"GeoCoordinates","latitude":39.68,"longitude":-105.92}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-70 Eastbound / Westbound: Silverthorne to Idaho Springs (Eisenhower Tunnel)</h1>
+        <div class="heroText">
+          <h1>Eisenhower Tunnel <span class="h1Route">I-70 · CO</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on I-70 from Silverthorne to Idaho Springs, in road order. Summit 11,158 ft. Also called Eisenhower–Johnson Memorial Tunnel.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Eisenhower Tunnel</h2>
+      <p>The Eisenhower–Johnson Memorial Tunnel takes I-70 under the Continental Divide at 11,158 ft, the highest point on the Interstate system, between Silverthorne and the Denver side of the Front Range. CDOT activates the Colorado Traction Law and Chain Law here in most winter storms.</p>
+      <p>How often chain control is posted: most winter storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Silverthorne</li><li>Straight Creek</li><li>Eisenhower Tunnel</li><li>Loveland</li><li>Bakerville</li><li>Silver Plume</li><li>Georgetown</li><li>Empire Junction</li><li>Dumont</li><li>Idaho Springs</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../vail-pass/">Vail Pass</a> <span class="nearMeta">I-70 · CO</span></li>
+        <li><a href="../monument-hill/">Monument Hill</a> <span class="nearMeta">I-25 · CO</span></li>
+        <li><a href="../sherman-summit/">Sherman Summit</a> <span class="nearMeta">I-80 · WY</span></li>
+        <li><a href="../elk-mountain/">Elk Mountain</a> <span class="nearMeta">I-80 · WY</span></li>
+        <li><a href="../raton-pass/">Raton Pass</a> <span class="nearMeta">I-25 · CO/NM</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -69,7 +91,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-70 Cameras + Signs: Silverthorne to Idaho Springs","heading":"I-70 Eastbound / Westbound: Silverthorne to Idaho Springs (Eisenhower Tunnel)","route":"I-70","axis":"lon","order":"asc","bbox":{"minLat":39.6,"maxLat":39.79,"minLon":-106.09,"maxLon":-105.49},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Silverthorne","hint":"Exit 205 · US 6 / CO 9","lat":39.6246,"lon":-106.0717},{"name":"Straight Creek","hint":"Climb to the tunnel","lat":39.6553,"lon":-106.0015},{"name":"Eisenhower Tunnel","hint":"West portal · 11,158 ft","lat":39.6776,"lon":-105.9377},{"name":"Loveland","hint":"Exit 216 · US 6 Loveland Pass","lat":39.683,"lon":-105.8919},{"name":"Bakerville","hint":"Exit 221 · Herman Gulch","lat":39.6927,"lon":-105.8107},{"name":"Silver Plume","hint":"Exit 226","lat":39.6967,"lon":-105.7206},{"name":"Georgetown","hint":"Exit 228","lat":39.7168,"lon":-105.6972},{"name":"Empire Junction","hint":"Exit 232 · US 40","lat":39.7592,"lon":-105.6534},{"name":"Dumont","hint":"Exit 235","lat":39.7651,"lon":-105.6084},{"name":"Idaho Springs","hint":"Exit 240 · CO 103","lat":39.7406,"lon":-105.5139}],"sources":[{"type":"cotrip","route":"I-70","cctv":true,"cms":true,"chains":true}],"links":[{"label":"Continue west: Vail Pass (Silverthorne to Vail)","url":"../vail-pass/"},{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-70 Eastbound / Westbound: Silverthorne to Idaho Springs (Eisenhower Tunnel)","route":"I-70","axis":"lon","order":"asc","bbox":{"minLat":39.6,"maxLat":39.79,"minLon":-106.09,"maxLon":-105.49},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Silverthorne","hint":"Exit 205 · US 6 / CO 9","lat":39.6246,"lon":-106.0717},{"name":"Straight Creek","hint":"Climb to the tunnel","lat":39.6553,"lon":-106.0015},{"name":"Eisenhower Tunnel","hint":"West portal · 11,158 ft","lat":39.6776,"lon":-105.9377},{"name":"Loveland","hint":"Exit 216 · US 6 Loveland Pass","lat":39.683,"lon":-105.8919},{"name":"Bakerville","hint":"Exit 221 · Herman Gulch","lat":39.6927,"lon":-105.8107},{"name":"Silver Plume","hint":"Exit 226","lat":39.6967,"lon":-105.7206},{"name":"Georgetown","hint":"Exit 228","lat":39.7168,"lon":-105.6972},{"name":"Empire Junction","hint":"Exit 232 · US 40","lat":39.7592,"lon":-105.6534},{"name":"Dumont","hint":"Exit 235","lat":39.7651,"lon":-105.6084},{"name":"Idaho Springs","hint":"Exit 240 · CO 103","lat":39.7406,"lon":-105.5139}],"sources":[{"type":"cotrip","route":"I-70","cctv":true,"cms":true,"chains":true}],"links":[{"label":"Continue west: Vail Pass (Silverthorne to Vail)","url":"../vail-pass/"},{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>

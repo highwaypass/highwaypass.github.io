@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-25 Cameras + Signs: Castle Rock to Colorado Springs</title>
-  <meta name="description" content="Live traffic cameras, message signs and chain-control status on I-25 over Monument Hill (CO, 7,352 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Monument Hill Road Conditions, Cameras &amp; Chain Law · I-25</title>
+  <meta name="description" content="Live I-25 Monument Hill cameras, signs and chain law, Castle Rock to Colorado Springs (CO), 7,352 ft. Also called Palmer Divide. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/monument-hill/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
+  <meta property="og:site_name" content="Highway Pass Conditions">
   <meta property="og:title" content="Monument Hill (I-25, CO): live road conditions">
-  <meta property="og:description" content="Live traffic cameras, message signs and chain-control status on I-25 over Monument Hill (CO, 7,352 ft).">
+  <meta property="og:description" content="Live I-25 Monument Hill cameras, signs and chain law, Castle Rock to Colorado Springs (CO), 7,352 ft. Also called Palmer Divide. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/monument-hill/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Monument Hill","item":"https://highwaypass.github.io/monument-hill/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Monument Hill Road Conditions, Cameras & Chain Law · I-25","url":"https://highwaypass.github.io/monument-hill/","description":"Live I-25 Monument Hill cameras, signs and chain law, Castle Rock to Colorado Springs (CO), 7,352 ft. Also called Palmer Divide. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Monument Hill (I-25)","geo":{"@type":"GeoCoordinates","latitude":39.09,"longitude":-104.87}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-25 Southbound / Northbound: Castle Rock to Colorado Springs (Monument Hill)</h1>
+        <div class="heroText">
+          <h1>Monument Hill <span class="h1Route">I-25 · CO</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on I-25 from Castle Rock to Colorado Springs, in road order. Summit 7,352 ft. Also called Palmer Divide.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Monument Hill</h2>
+      <p>Monument Hill is the high point of I-25 between Denver and Colorado Springs, where it crosses the Palmer Divide at 7,352 ft. It often gets snow when the cities on either side don&#x27;t, and CDOT activates the Colorado Traction Law in bigger storms.</p>
+      <p>How often chain control is posted: a few times a season.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Castle Rock</li><li>Tomah Rd</li><li>Larkspur</li><li>Greenland</li><li>Monument Hill</li><li>Monument</li><li>Baptist Rd</li><li>North Gate</li><li>Interquest Pkwy</li><li>North Academy</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../eisenhower-tunnel/">Eisenhower Tunnel</a> <span class="nearMeta">I-70 · CO</span></li>
+        <li><a href="../vail-pass/">Vail Pass</a> <span class="nearMeta">I-70 · CO</span></li>
+        <li><a href="../sherman-summit/">Sherman Summit</a> <span class="nearMeta">I-80 · WY</span></li>
+        <li><a href="../raton-pass/">Raton Pass</a> <span class="nearMeta">I-25 · CO/NM</span></li>
+        <li><a href="../elk-mountain/">Elk Mountain</a> <span class="nearMeta">I-80 · WY</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -68,7 +90,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-25 Cameras + Signs: Castle Rock to Colorado Springs","heading":"I-25 Southbound / Northbound: Castle Rock to Colorado Springs (Monument Hill)","route":"I-25","axis":"lat","order":"desc","bbox":{"minLat":38.93,"maxLat":39.42,"minLon":-104.95,"maxLon":-104.75},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH","S"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH","N"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"Castle Rock","hint":"Exit 182 · Wolfensberger Rd","lat":39.3822,"lon":-104.8598},{"name":"Tomah Rd","hint":"Exit 174","lat":39.2709,"lon":-104.8957},{"name":"Larkspur","hint":"Exit 172 · NB chain station","lat":39.2453,"lon":-104.8802},{"name":"Greenland","hint":"Exit 167","lat":39.1806,"lon":-104.8501},{"name":"Monument Hill","hint":"Exit 163 · County Line Rd · 7,352 ft","lat":39.1239,"lon":-104.8651},{"name":"Monument","hint":"Exit 161 · CO 105","lat":39.0958,"lon":-104.863},{"name":"Baptist Rd","hint":"Exit 158","lat":39.0535,"lon":-104.8489},{"name":"North Gate","hint":"Exit 156 · Air Force Academy","lat":39.0271,"lon":-104.8338},{"name":"Interquest Pkwy","hint":"Exit 153","lat":38.9871,"lon":-104.8131},{"name":"North Academy","hint":"Exit 150 · Colorado Springs","lat":38.9469,"lon":-104.8058}],"sources":[{"type":"cotrip","route":"I-25","cctv":true,"cms":true,"chains":true}],"links":[{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-25 Southbound / Northbound: Castle Rock to Colorado Springs (Monument Hill)","route":"I-25","axis":"lat","order":"desc","bbox":{"minLat":38.93,"maxLat":39.42,"minLon":-104.95,"maxLon":-104.75},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH","S"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH","N"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"Castle Rock","hint":"Exit 182 · Wolfensberger Rd","lat":39.3822,"lon":-104.8598},{"name":"Tomah Rd","hint":"Exit 174","lat":39.2709,"lon":-104.8957},{"name":"Larkspur","hint":"Exit 172 · NB chain station","lat":39.2453,"lon":-104.8802},{"name":"Greenland","hint":"Exit 167","lat":39.1806,"lon":-104.8501},{"name":"Monument Hill","hint":"Exit 163 · County Line Rd · 7,352 ft","lat":39.1239,"lon":-104.8651},{"name":"Monument","hint":"Exit 161 · CO 105","lat":39.0958,"lon":-104.863},{"name":"Baptist Rd","hint":"Exit 158","lat":39.0535,"lon":-104.8489},{"name":"North Gate","hint":"Exit 156 · Air Force Academy","lat":39.0271,"lon":-104.8338},{"name":"Interquest Pkwy","hint":"Exit 153","lat":38.9871,"lon":-104.8131},{"name":"North Academy","hint":"Exit 150 · Colorado Springs","lat":38.9469,"lon":-104.8058}],"sources":[{"type":"cotrip","route":"I-25","cctv":true,"cms":true,"chains":true}],"links":[{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>

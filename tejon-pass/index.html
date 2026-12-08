@@ -3,24 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>I-5 Cameras + CMS: Castaic to the SR-99 split</title>
-  <meta name="description" content="Live traffic cameras, message signs and chain-control status on I-5 over Tejon Pass (CA, 4,144 ft).">
+  <meta name="theme-color" content="#f6efe4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e141c" media="(prefers-color-scheme: dark)">
+  <title>Grapevine (Tejon Pass) Road Conditions &amp; Cameras · I-5 CA</title>
+  <meta name="description" content="Live I-5 Grapevine (Tejon Pass) cameras, signs and chain control, Castaic to Wheeler Ridge (CA), 4,144 ft. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/tejon-pass/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Interstate Chain-Control Passes">
-  <meta property="og:title" content="Tejon Pass (I-5, CA): live road conditions">
-  <meta property="og:description" content="Live traffic cameras, message signs and chain-control status on I-5 over Tejon Pass (CA, 4,144 ft).">
+  <meta property="og:site_name" content="Highway Pass Conditions">
+  <meta property="og:title" content="Grapevine (Tejon Pass) (I-5, CA): live road conditions">
+  <meta property="og:description" content="Live I-5 Grapevine (Tejon Pass) cameras, signs and chain control, Castaic to Wheeler Ridge (CA), 4,144 ft. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/tejon-pass/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og-image.png?v=fff029bbb2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map of western Interstate mountain passes with chain control">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Grapevine (Tejon Pass)","item":"https://highwaypass.github.io/tejon-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Grapevine (Tejon Pass) Road Conditions & Cameras · I-5 CA","url":"https://highwaypass.github.io/tejon-pass/","description":"Live I-5 Grapevine (Tejon Pass) cameras, signs and chain control, Castaic to Wheeler Ridge (CA), 4,144 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Tejon Pass (I-5)","geo":{"@type":"GeoCoordinates","latitude":34.8,"longitude":-118.88}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ecce646b11">
-  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+  <link rel="stylesheet" href="../assets/corridor.css?v=5aa6cd40b3">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -28,7 +31,10 @@
     <section class="hero">
       <div class="heroTitle">
         <a class="homeLink" href="../">&larr; All passes</a>
-        <h1>I-5 Southbound / Northbound: Castaic to Wheeler Ridge (Tejon Pass / the Grapevine)</h1>
+        <div class="heroText">
+          <h1>Grapevine (Tejon Pass) <span class="h1Route">I-5 · CA</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on I-5 from Castaic to Wheeler Ridge, in road order. Summit 4,144 ft.</p>
+        </div>
       </div>
       <div class="statusStrip" aria-live="polite">
         <span class="chip" id="camCount">-- cams</span>
@@ -46,6 +52,22 @@
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Grapevine (Tejon Pass)</h2>
+      <p>Tejon Pass, better known as the Grapevine, carries I-5 over the Tehachapi Mountains at 4,144 ft, between Los Angeles and the San Joaquin Valley. Snow is rare here, and when it falls Caltrans more often closes the road than posts chain controls.</p>
+      <p>How often chain control is posted: only major storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>SR-99 split</li><li>Grapevine</li><li>Fort Tejon</li><li>Tejon Pass</li><li>Gorman</li><li>Hungry Valley</li><li>Templin Hwy</li><li>Castaic</li><li>Castaic Junction</li></ul>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../cajon-pass/">Cajon Pass</a> <span class="nearMeta">I-15 · CA</span></li>
+        <li><a href="../donner-summit/">Donner Pass</a> <span class="nearMeta">I-80 · CA</span></li>
+        <li><a href="../emigrant-pass/">Emigrant Pass</a> <span class="nearMeta">I-80 · NV</span></li>
+        <li><a href="../black-butte-summit/">Black Butte Summit</a> <span class="nearMeta">I-5 · CA</span></li>
+        <li><a href="../siskiyou-summit/">Siskiyou Pass</a> <span class="nearMeta">I-5 · OR</span></li>
+      </ul>
+    </section>
 
     <footer class="siteFooter">
       <h2>Official road conditions</h2>
@@ -68,7 +90,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"title":"I-5 Cameras + CMS: Castaic to the SR-99 split","heading":"I-5 Southbound / Northbound: Castaic to Wheeler Ridge (Tejon Pass / the Grapevine)","route":"I-5","axis":"lat","order":"desc","bbox":{"minLat":34.42,"maxLat":35.03,"minLon":-119.0,"maxLon":-118.55},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"SR-99 split","hint":"Wheeler Ridge","lat":35.0182,"lon":-118.955},{"name":"Grapevine","hint":"Foot of the grade","lat":34.9393,"lon":-118.9306},{"name":"Fort Tejon","hint":"Runaway truck ramps","lat":34.917,"lon":-118.9234},{"name":"Tejon Pass","hint":"Lebec · Frazier Mtn Park Rd · 4,144 ft","lat":34.8177,"lon":-118.882},{"name":"Gorman","hint":"Gorman School Rd","lat":34.7948,"lon":-118.8515},{"name":"Hungry Valley","hint":"Smokey Bear Rd","lat":34.7077,"lon":-118.7959},{"name":"Templin Hwy","hint":"","lat":34.5862,"lon":-118.7107},{"name":"Castaic","hint":"Hasley Canyon Rd","lat":34.4718,"lon":-118.6162},{"name":"Castaic Junction","hint":"Magic Mountain truck scales","lat":34.4344,"lon":-118.5918}],"sources":[{"type":"caltrans","districts":[7,6],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (I-5)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=5"}]}</script>
-  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+  <script id="segment" type="application/json">{"heading":"I-5 Southbound / Northbound: Castaic to Wheeler Ridge (Tejon Pass / the Grapevine)","route":"I-5","axis":"lat","order":"desc","bbox":{"minLat":34.42,"maxLat":35.03,"minLon":-119.0,"maxLon":-118.55},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"SR-99 split","hint":"Wheeler Ridge","lat":35.0182,"lon":-118.955},{"name":"Grapevine","hint":"Foot of the grade","lat":34.9393,"lon":-118.9306},{"name":"Fort Tejon","hint":"Runaway truck ramps","lat":34.917,"lon":-118.9234},{"name":"Tejon Pass","hint":"Lebec · Frazier Mtn Park Rd · 4,144 ft","lat":34.8177,"lon":-118.882},{"name":"Gorman","hint":"Gorman School Rd","lat":34.7948,"lon":-118.8515},{"name":"Hungry Valley","hint":"Smokey Bear Rd","lat":34.7077,"lon":-118.7959},{"name":"Templin Hwy","hint":"","lat":34.5862,"lon":-118.7107},{"name":"Castaic","hint":"Hasley Canyon Rd","lat":34.4718,"lon":-118.6162},{"name":"Castaic Junction","hint":"Magic Mountain truck scales","lat":34.4344,"lon":-118.5918}],"sources":[{"type":"caltrans","districts":[7,6],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (I-5)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=5"}]}</script>
+  <script src="../assets/corridor.js?v=b6be21bcea"></script>
 </body>
 </html>
