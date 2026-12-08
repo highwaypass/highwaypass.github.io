@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-25 Cameras + Signs: Trinidad to Raton</title>
+  <meta name="description" content="Live traffic cameras and message signs on I-25 over Raton Pass (CO/NM, 7,834 ft).">
+  <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css?v=fd20ec0536">
+  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <a class="homeLink" href="../">&larr; All passes</a>
+        <h1>I-25 Southbound / Northbound: Trinidad to Raton (Raton Pass)</h1>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Southbound Web Cams + Signs</div>
+      <div>Landmarks</div>
+      <div>Northbound Web Cams + Signs</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="https://www.codot.gov/travel/winter-driving/tractionlaw" rel="noopener">CDOT Traction Law and Chain Law</a></li>
+        <li><a href="https://www.cotrip.org/" rel="noopener">CDOT COtrip</a></li>
+        <li><a href="https://www.nmroads.com/" rel="noopener">NMRoads</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>CDOT COtrip feeds (I-25): cameras, message signs (shown as the sign images CDOT publishes), traction and chain law, loaded live by your browser.</li>
+        <li>NMDOT NMRoads feeds (I-25, NM side): cameras, message signs, loaded live by your browser. NMRoads publishes no chain status.</li>
+      </ul>
+      <p>Always check the official source before you travel. Camera images refresh every 2 minutes.</p>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"title":"I-25 Cameras + Signs: Trinidad to Raton","heading":"I-25 Southbound / Northbound: Trinidad to Raton (Raton Pass)","route":"I-25","axis":"lat","order":"desc","bbox":{"minLat":36.86,"maxLat":37.21,"minLon":-104.6,"maxLon":-104.38},"sides":{"left":{"key":"south","label":"Southbound","abbr":"SB","direction":["SOUTH","S"],"tokens":["SB","S/B","SOUTHBOUND"]},"right":{"key":"north","label":"Northbound","abbr":"NB","direction":["NORTH","N"],"tokens":["NB","N/B","NORTHBOUND"]}},"landmarks":[{"name":"Trinidad","hint":"Exits 13–15 · US 160","lat":37.1742,"lon":-104.5072},{"name":"Santa Fe Trail","hint":"Exit 11","lat":37.1341,"lon":-104.5209},{"name":"Exit 8","hint":"South of Trinidad","lat":37.0926,"lon":-104.5225},{"name":"Wootton","hint":"Exit 2","lat":37.0189,"lon":-104.4916},{"name":"Raton Pass Summit","hint":"CO/NM line · 7,834 ft","lat":36.9947,"lon":-104.4805},{"name":"Raton","hint":"Exits 450–454 · US 64/87","lat":36.895,"lon":-104.432}],"sources":[{"type":"cotrip","route":"I-25","cctv":true,"cms":true,"chains":true,"chainsScope":"CO side"},{"type":"nmroads","route":"I-25","cctv":true,"cms":true}],"links":[{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
+  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-80 Cameras + CMS: Colfax to Truckee</title>
+  <meta name="description" content="Live traffic cameras and message signs on I-80 over Donner Summit (CA, 7,239 ft).">
+  <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css?v=fd20ec0536">
+  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <a class="homeLink" href="../">&larr; All passes</a>
+        <h1>I-80 Eastbound / Westbound: Colfax to Truckee</h1>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Web Cams + Signs</div>
+      <div>Landmarks</div>
+      <div>Westbound Web Cams + Signs</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="https://quickmap.dot.ca.gov/" rel="noopener">Caltrans QuickMap</a></li>
+        <li><a href="https://roads.dot.ca.gov/roadscell.php?roadnumber=80" rel="noopener">Caltrans road conditions (I-80)</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>Caltrans CWWP2 feeds (D3): cameras, message signs, chain controls, loaded live by your browser.</li>
+      </ul>
+      <p>Always check the official source before you travel. Camera images refresh every 2 minutes.</p>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"title":"I-80 Cameras + CMS: Colfax to Truckee","heading":"I-80 Eastbound / Westbound: Colfax to Truckee","route":"I-80","axis":"lon","order":"asc","bbox":{"minLat":39.08,"maxLat":39.56,"minLon":-120.96,"maxLon":-120.12},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST"],"tokens":["EB","E/B","EAST","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST"],"tokens":["WB","W/B","WEST","WESTBOUND"]}},"landmarks":[{"name":"Colfax","hint":"S Canyon Way","lon":-120.9494},{"name":"Gold Run","hint":"Placer Hills Rd","lon":-120.8633},{"name":"Dutch Flat","hint":"Dutch Flat Rd","lon":-120.8361},{"name":"Baxter","hint":"Baxter / Emigrant Gap","lon":-120.7703},{"name":"Whitmore Grade","hint":"Whitmore / Eagle Lakes","lon":-120.7196},{"name":"Blue Canyon","hint":"Nyack Rd","lon":-120.706},{"name":"Cisco Grove","hint":"Eagle Lakes Rd","lon":-120.5435},{"name":"Kingvale","hint":"Kingvale Rd","lon":-120.4394},{"name":"Soda Springs","hint":"Soda Springs Rd","lon":-120.3896},{"name":"Castle Peak","hint":"Castle Peak Rd","lon":-120.3556},{"name":"Donner Summit","hint":"Summit","lon":-120.3477},{"name":"Donner Lake","hint":"Donner Pass Rd","lon":-120.2854},{"name":"Truckee","hint":"Downtown / Donner Park","lon":-120.2241},{"name":"Hwy 89 Jct","hint":"Northstar / Tahoe","lon":-120.2074},{"name":"CA-267 Jct","hint":"Northstar / Brockway","lon":-120.1683},{"name":"Truckee Scales","hint":"Agricultural Inspection","lon":-120.1301}],"sources":[{"type":"caltrans","districts":[3],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans QuickMap","url":"https://quickmap.dot.ca.gov/"},{"label":"Caltrans road conditions (I-80)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=80"}]}</script>
+  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+</body>
+</html>

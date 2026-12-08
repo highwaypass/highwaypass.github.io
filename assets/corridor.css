@@ -1,0 +1,293 @@
+/* Pass page: the road-shaped corridor layout. Needs site.css first. */
+
+.colsHeader {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 180px 1fr;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.colsHeader div {
+  padding: 0 8px;
+}
+
+#corridorRows {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 180px 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------------------------------------------------------------- landmark */
+
+.landmark {
+  border: 1px solid #4e5d70;
+  background:
+    linear-gradient(90deg, #4d5a6b 0%, #566477 10%, #616f83 50%, #566477 90%, #4d5a6b 100%);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 8px;
+  min-height: 56px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.landmark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffffff12 0%, transparent 38%, transparent 62%, #00000024 100%);
+  pointer-events: none;
+}
+
+.landmark > * {
+  position: relative;
+  z-index: 1;
+}
+
+.landmark .name {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #eef4ff;
+  text-shadow: 0 1px 1px #00000033;
+}
+
+.landmark .hint {
+  margin: 0;
+  color: #d2def0;
+  font-size: 0.66rem;
+  font-family: var(--font-mono);
+}
+
+/* Chain-control badges on a landmark tile. */
+.chains {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.cc {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  line-height: 1.3;
+  border-radius: 999px;
+  padding: 0 6px;
+  color: #fff;
+  background: #00000040;
+  border: 1px solid #ffffff40;
+  white-space: nowrap;
+}
+
+.cc.r1 { background: #b45309; border-color: #fbbf24; }
+.cc.r2 { background: #c2410c; border-color: #fdba74; }
+.cc.r3 { background: #b91c1c; border-color: #fca5a5; }
+.cc.truck { background: #1e293b; border-color: #94a3b8; }
+
+/* Hero chain chip. */
+.chip.chain {
+  border-color: currentColor;
+  background: transparent;
+}
+
+.chip.chain.none { color: var(--cc-none); }
+.chip.chain.r1 { color: var(--cc-r1); }
+.chip.chain.r2 { color: var(--cc-r2); }
+.chip.chain.r3 { color: var(--cc-r3); }
+
+/* ---------------------------------------------------------------- cards */
+
+.item {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.item.cam {
+  background: var(--surface);
+}
+
+.item.cms {
+  background: #07090d;
+  color: #f5f8fd;
+  border-color: #2b313c;
+}
+
+.item img {
+  width: 100%;
+  display: block;
+  height: auto;
+  aspect-ratio: auto 4 / 3; /* reserve space until the image loads */
+  background: #111;
+}
+
+.item.stale img {
+  opacity: 0.55;
+}
+
+.itemBody {
+  padding: 9px 10px 10px;
+}
+
+.itemHead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.itemTitle {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  min-width: 0;
+  flex: 1;
+}
+
+.itemMeta {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-soft);
+}
+
+.item.cms .itemMeta {
+  color: #9aa6b8;
+}
+
+/* Direction badge: EB / WB / NB / SB, so direction survives the mobile stack. */
+.dir {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 999px;
+  padding: 0 6px;
+  border: 1px solid var(--warn-border);
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+}
+
+.dir.unknown {
+  border-color: var(--border);
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+.item.cms .dir {
+  border-color: #5d647266;
+  color: #d2dae8;
+  background: #1c222c;
+}
+
+.msg {
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: 3px;
+  background: #000;
+  border: 1px solid #282d36;
+  font-family: var(--font-dot);
+  font-size: clamp(0.82rem, 0.66rem + 0.6vw, 1.25rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffb21a;
+  text-shadow: 0 0 7px #ffb21a33;
+  text-align: center;
+}
+
+.msg.twoPages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-items: start;
+}
+
+/* Sign face delivered as an image (COtrip GIFs: yellow LEDs on black with a
+   grey dot grid). The panel stays black, so the image's own black edges melt
+   into it. The hue shift moves pure yellow toward the amber of the text signs,
+   and leaves the grey grid unchanged. */
+.msg.msgImage {
+  padding: 4px;
+  text-shadow: none;
+}
+
+/* Cap the height near a three-line text sign so image signs don't dominate a
+   column. Contrast pushes the grey dot grid toward black, and the hue shift
+   moves pure yellow toward the text signs' amber. */
+.msg.msgImage img {
+  width: auto;
+  max-width: 100%;
+  max-height: 4.6em;
+  margin: 0 auto;
+  aspect-ratio: auto;
+  background: #000;
+  filter: hue-rotate(-18deg) saturate(1.2) contrast(1.35) brightness(0.9);
+}
+
+.msgCol {
+  min-width: 0;
+}
+
+.msg.twoPages .msgCol + .msgCol {
+  border-left: 2px solid #ececec;
+  padding-left: 6px;
+}
+
+.msgLine {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.05em;
+}
+
+/* ---------------------------------------------------------------- mobile */
+
+@media (max-width: 820px) {
+  .colsHeader {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .landmark {
+    order: -1;
+    min-height: 0;
+  }
+
+  .side:empty {
+    display: none;
+  }
+}

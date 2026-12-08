@@ -1,0 +1,215 @@
+/* Home page: pass map and lists. Needs site.css first. */
+
+.hero .intro {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------- map */
+
+/* The map keeps its light "paper" palette in both themes. */
+.mapFrame {
+  margin: 16px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background: #e3eef6;
+}
+
+.passMap {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mapFrame figcaption {
+  padding: 8px 14px 10px;
+  background: var(--surface-strong);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.passMap .pass.live {
+  cursor: pointer;
+}
+
+.passMap .pass.live .dot {
+  transition: r 0.15s ease, stroke-width 0.15s ease;
+}
+
+.passMap .pass.live:hover .dot,
+.passMap .pass.live:focus-visible .dot {
+  r: 9.5px;
+  stroke-width: 2.4;
+}
+
+.passMap .pass.live:hover .name,
+.passMap .pass.live:focus-visible .name {
+  text-decoration: underline;
+  fill: #0f5e8a;
+}
+
+.passMap .pass.live:focus-visible {
+  outline: none;
+}
+
+.passMap .pass.live:focus-visible .hit {
+  stroke: #0f5e8a;
+  stroke-width: 3;
+  stroke-dasharray: 4 3;
+}
+
+.passMap .pass.soon text {
+  opacity: 0.72;
+}
+
+/* Phones: the map is an overview only; the lists below do the navigating. */
+@media (max-width: 820px) {
+  .passMap .pass text,
+  .passMap rect.hit,
+  .passMap .leader,
+  .passMap .legend,
+  .passMap .credit {
+    display: none;
+  }
+
+  .passMap .dot {
+    r: 11px;
+  }
+}
+
+/* ---------------------------------------------------------------- lists */
+
+.homeSection {
+  margin-top: 22px;
+}
+
+.homeSection h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.freq {
+  display: inline-block;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  border-radius: 50%;
+  border: 1.5px solid #1d2a3a;
+  vertical-align: -1px;
+}
+
+.freq.frequent { background: var(--freq-frequent); }
+.freq.occasional { background: var(--freq-occasional); }
+.freq.rare { background: var(--freq-rare); }
+
+.cardGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.passCard {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.passCard:hover,
+.passCard:focus-visible {
+  border-color: var(--accent);
+}
+
+.passCard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.cardName {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.cardMeta,
+.cardSource {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.cardSource {
+  margin-top: 4px;
+  color: var(--accent);
+}
+
+.soonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.soonGroup {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.soonGroup h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.soonGroup ul,
+.legendList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.soonGroup li {
+  padding: 2px 0;
+  font-size: 0.86rem;
+}
+
+.soonName {
+  font-weight: 500;
+}
+
+.soonMeta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.legendList {
+  margin-bottom: 10px;
+}
+
+.legendList li {
+  padding: 1px 0;
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Mountain with a road over the pass: slate asphalt + teal accent. -->
+  <rect width="32" height="32" rx="7" fill="#4d5a6b"/>
+  <path d="M3 26 L13 9 L17 15 L20 11 L29 26 Z" fill="#eef4ff"/>
+  <path d="M13 9 L16 14 L14.5 13.5 L13 15 L11.5 13 Z" fill="#9fb2c6"/>
+  <path d="M6 26 Q14 18 16 15 Q19 20 26 26" fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="16" cy="15" r="2.4" fill="#ea580c" stroke="#1d2a3a" stroke-width="0.8"/>
+</svg>

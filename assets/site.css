@@ -1,0 +1,218 @@
+/* Shared tokens and base styles for every page of the site. */
+
+:root {
+  --bg-1: #f6efe4;
+  --bg-2: #d9ecff;
+  --glow-1: #f3bda7;
+  --glow-2: #8cc9f7;
+  --ink: #1d2a3a;
+  --ink-soft: #435a70;
+  --surface: #ffffffd1;
+  --surface-strong: #ffffffde;
+  --surface-soft: #ffffffb5;
+  --border: #1d2a3a24;
+  --accent: #0f766e;
+  --accent-bg: #0f766e14;
+  --accent-border: #0f766e33;
+  --accent-2: #ea580c;
+  --warn-bg: #fff0e8;
+  --warn-ink: #8a2e00;
+  --warn-border: #ea580c55;
+  --shadow: 0 14px 30px #1d2a3a18;
+  --link: #0f5e8a;
+
+  /* Chain-control levels (also used by the home map legend). */
+  --cc-none: #15803d;
+  --cc-r1: #d97706;
+  --cc-r2: #c2410c;
+  --cc-r3: #b91c1c;
+
+  /* Chain-control frequency: the same colors as FREQ in tools/build.py (map dots). */
+  --freq-frequent: #c2410c;
+  --freq-occasional: #f59e0b;
+  --freq-rare: #fde047;
+
+  --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, monospace;
+  --font-dot: "DotGothic16", "IBM Plex Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-1: #0e141c;
+    --bg-2: #142231;
+    --glow-1: #3a2a2a;
+    --glow-2: #13324d;
+    --ink: #e6edf5;
+    --ink-soft: #9fb2c6;
+    --surface: #1a2431d9;
+    --surface-strong: #1a2431e8;
+    --surface-soft: #1a2431c0;
+    --border: #e6edf524;
+    --accent: #5eead4;
+    --accent-bg: #5eead414;
+    --accent-border: #5eead440;
+    --warn-bg: #3a1d0f;
+    --warn-ink: #fdba8c;
+    --warn-border: #ea580c88;
+    --shadow: 0 14px 30px #00000055;
+    --link: #7cc4f0;
+    --cc-none: #4ade80;
+    --cc-r1: #fbbf24;
+    --cc-r2: #fb923c;
+    --cc-r3: #f87171;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(1200px 520px at -15% -20%, var(--glow-1) 20%, transparent 60%),
+    radial-gradient(1100px 500px at 120% 10%, var(--glow-2) 18%, transparent 56%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  background-color: var(--bg-1);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--link);
+}
+
+main {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 24px 12px 44px;
+}
+
+.hero {
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 18px;
+  padding: 12px 14px;
+  background: linear-gradient(120deg, var(--surface-strong), var(--surface-soft));
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.heroTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.homeLink {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-decoration: none;
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.homeLink:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1rem, 0.8rem + 0.85vw, 1.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statusStrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.chip {
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.error {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--warn-border);
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-size: 0.89rem;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.siteFooter {
+  margin-top: 22px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.siteFooter h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.siteFooter ul {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.siteFooter p {
+  margin: 0 0 6px;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heroTitle {
+    width: 100%;
+  }
+
+  h1 {
+    white-space: normal;
+  }
+
+  .statusStrip {
+    justify-content: flex-start;
+  }
+}

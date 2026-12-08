@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-70 Cameras + Signs: Silverthorne to Idaho Springs</title>
+  <meta name="description" content="Live traffic cameras and message signs on I-70 over Eisenhower Tunnel (CO, 11,158 ft).">
+  <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css?v=fd20ec0536">
+  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <a class="homeLink" href="../">&larr; All passes</a>
+        <h1>I-70 Eastbound / Westbound: Silverthorne to Idaho Springs (Eisenhower Tunnel)</h1>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Web Cams + Signs</div>
+      <div>Landmarks</div>
+      <div>Westbound Web Cams + Signs</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="../vail-pass/" rel="noopener">Continue west: Vail Pass (Silverthorne to Vail)</a></li>
+        <li><a href="https://www.codot.gov/travel/winter-driving/tractionlaw" rel="noopener">CDOT Traction Law and Chain Law</a></li>
+        <li><a href="https://www.cotrip.org/" rel="noopener">CDOT COtrip</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>CDOT COtrip feeds (I-70): cameras, message signs (shown as the sign images CDOT publishes), traction and chain law, loaded live by your browser.</li>
+      </ul>
+      <p>Always check the official source before you travel. Camera images refresh every 2 minutes.</p>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"title":"I-70 Cameras + Signs: Silverthorne to Idaho Springs","heading":"I-70 Eastbound / Westbound: Silverthorne to Idaho Springs (Eisenhower Tunnel)","route":"I-70","axis":"lon","order":"asc","bbox":{"minLat":39.6,"maxLat":39.79,"minLon":-106.09,"maxLon":-105.49},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Silverthorne","hint":"Exit 205 · US 6 / CO 9","lat":39.6246,"lon":-106.0717},{"name":"Straight Creek","hint":"Climb to the tunnel","lat":39.6553,"lon":-106.0015},{"name":"Eisenhower Tunnel","hint":"West portal · 11,158 ft","lat":39.6776,"lon":-105.9377},{"name":"Loveland","hint":"Exit 216 · US 6 Loveland Pass","lat":39.683,"lon":-105.8919},{"name":"Bakerville","hint":"Exit 221 · Herman Gulch","lat":39.6927,"lon":-105.8107},{"name":"Silver Plume","hint":"Exit 226","lat":39.6967,"lon":-105.7206},{"name":"Georgetown","hint":"Exit 228","lat":39.7168,"lon":-105.6972},{"name":"Empire Junction","hint":"Exit 232 · US 40","lat":39.7592,"lon":-105.6534},{"name":"Dumont","hint":"Exit 235","lat":39.7651,"lon":-105.6084},{"name":"Idaho Springs","hint":"Exit 240 · CO 103","lat":39.7406,"lon":-105.5139}],"sources":[{"type":"cotrip","route":"I-70","cctv":true,"cms":true,"chains":true}],"links":[{"label":"Continue west: Vail Pass (Silverthorne to Vail)","url":"../vail-pass/"},{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
+  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+</body>
+</html>

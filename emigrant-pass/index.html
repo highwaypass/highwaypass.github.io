@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I-80 Cameras: Emigrant Pass to the Carlin Tunnels</title>
+  <meta name="description" content="Live traffic cameras and message signs on I-80 over Emigrant Pass (NV, 6,114 ft).">
+  <link rel="icon" href="../assets/favicon.svg?v=58a97d86f6" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css?v=fd20ec0536">
+  <link rel="stylesheet" href="../assets/corridor.css?v=b7b4c89caa">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <a class="homeLink" href="../">&larr; All passes</a>
+        <h1>I-80 Eastbound / Westbound: Emigrant Pass to the Carlin Tunnels</h1>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain hidden" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Web Cams</div>
+      <div>Landmarks</div>
+      <div>Westbound Web Cams</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="https://www.nvroads.com/" rel="noopener">NV Roads: chain controls and road conditions</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>NV Roads cameras: camera list copied from <a href="https://www.nvroads.com/map/mapIcons/Cameras">https://www.nvroads.com/map/mapIcons/Cameras</a> on 2026-11-24; images load live. 12 I-80 cameras inside the page area; titles and image ids come from each camera&#x27;s map tooltip.</li>
+      </ul>
+      <p>Always check the official source before you travel. Camera images refresh every 2 minutes.</p>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"title":"I-80 Cameras: Emigrant Pass to the Carlin Tunnels","heading":"I-80 Eastbound / Westbound: Emigrant Pass to the Carlin Tunnels","route":"I-80","axis":"lon","order":"asc","bbox":{"minLat":40.6,"maxLat":40.75,"minLon":-116.36,"maxLon":-115.98},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"EB chain-up area","hint":"MM 263 · west of the summit","lat":40.6418,"lon":-116.3291},{"name":"Emigrant Pass","hint":"MM 269 · 6,114 ft","lat":40.6547,"lon":-116.2766},{"name":"WB chain-up area","hint":"MM 275 · east of the summit","lat":40.6609,"lon":-116.2465},{"name":"Carlin","hint":"Town","lat":40.714,"lon":-116.104},{"name":"Carlin Tunnels","hint":"MM 285 · twin tunnels","lat":40.7215,"lon":-116.014}],"sources":[{"type":"static","label":"NV Roads cameras","origin":"https://www.nvroads.com/map/mapIcons/Cameras","checkedOn":"2026-11-24","note":"12 I-80 cameras inside the page area; titles and image ids come from each camera's map tooltip.","cameras":[{"title":"I-80 Emigrant E/B Chain Up MM263","image":"https://www.nvroads.com/map/Cctv/7712","lat":40.6418,"lon":-116.3291,"side":"east"},{"title":"I-80 MM 269 Emigrant Summit","image":"https://www.nvroads.com/map/Cctv/7704","lat":40.6547,"lon":-116.2766,"side":"both"},{"title":"I-80 Emigrant W/B Chain Up MM275 MM23.5","image":"https://www.nvroads.com/map/Cctv/7711","lat":40.6609,"lon":-116.2465,"side":"west"},{"title":"I-80 SUSIE CR MM282","image":"https://www.nvroads.com/map/Cctv/7331","lat":40.72556,"lon":-116.08346,"side":"both"},{"title":"I-80 West Side of Carlin Tunnel 80 Foot Pole MM285","image":"https://www.nvroads.com/map/Cctv/7708","lat":40.724,"lon":-116.019,"side":"both"},{"title":"I-80 MM 285 Carlin Tunnel West","image":"https://www.nvroads.com/map/Cctv/7702","lat":40.7233,"lon":-116.017,"side":"both"},{"title":"I-80 EB FLIR west side of Tunnel","image":"https://www.nvroads.com/map/Cctv/7713","lat":40.722,"lon":-116.016,"side":"east"},{"title":"I-80 WB FLIR Camera West Side of Tunnel","image":"https://www.nvroads.com/map/Cctv/7718","lat":40.7229,"lon":-116.0159,"side":"west"},{"title":"I-80 WB FLIR Camera East Side of Tunnel","image":"https://www.nvroads.com/map/Cctv/7719","lat":40.7208,"lon":-116.0122,"side":"west"},{"title":"I-80 EB FLIR east side of Tunnel","image":"https://www.nvroads.com/map/Cctv/7714","lat":40.72,"lon":-116.012,"side":"east"},{"title":"I-80 MM 286 Carlin Tunnel East","image":"https://www.nvroads.com/map/Cctv/7703","lat":40.7198,"lon":-116.0104,"side":"both"},{"title":"I-80 WB East Side of Carlin Tunnel 80 Foot Pole MM","image":"https://www.nvroads.com/map/Cctv/7717","lat":40.7194,"lon":-116.0093,"side":"west"}],"snapshot":{"provider":"ibi","host":"www.nvroads.com","route":"I-80"}}],"links":[{"label":"NV Roads: chain controls and road conditions","url":"https://www.nvroads.com/"}]}</script>
+  <script src="../assets/corridor.js?v=88be8eeae9"></script>
+</body>
+</html>
