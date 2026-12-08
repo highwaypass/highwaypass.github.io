@@ -216,3 +216,23 @@ h1 {
     justify-content: flex-start;
   }
 }
+
+/* Footer disclaimer (every page) */
+.siteFooter .disclaimer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.siteFooter .disclaimer strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* 404 page: plain list of passes */
+.notFoundList {
+  columns: 2 16rem;
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.8;
+}
