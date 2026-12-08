@@ -53,7 +53,11 @@ domain).
   OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
   CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
-Fonts
-Space Grotesk, IBM Plex Mono and DotGothic16 are loaded from Google Fonts at
-view time (not redistributed here). They are licensed under the SIL Open Font
-License 1.1.
+Fonts (assets/fonts/)
+Space Grotesk, IBM Plex Mono and DotGothic16 (Latin and Latin Extended subsets
+as served by Google Fonts) are included under the SIL Open Font License 1.1.
+Each font's copyright notice and the full license text are in
+assets/fonts/OFL-spacegrotesk.txt, OFL-ibmplexmono.txt and OFL-dotgothic16.txt.
+  Space Grotesk: Copyright 2020 The Space Grotesk Project Authors
+  IBM Plex Mono: Copyright 2017 IBM Corp., with Reserved Font Name "Plex"
+  DotGothic16: Copyright 2020 The DotGothic16 Project Authors
