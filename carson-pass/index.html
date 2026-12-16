@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef0ec" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
-  <title>Carson Pass Road Conditions, Cameras &amp; Chain Control · SR-88</title>
-  <meta name="description" content="Live SR-88 Carson Pass cameras, signs and chain control, Pioneer to the Nevada line (CA), 8,574 ft. Check before you drive.">
+  <title>Carson Pass Road Conditions &amp; Chain Control · SR-88</title>
+  <meta name="description" content="Live SR-88 Carson Pass signs and chain control, Pioneer to the Nevada line (CA), 8,574 ft. Check before you drive.">
   <link rel="canonical" href="https://highwaypass.github.io/carson-pass/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Highway Pass Conditions">
   <meta property="og:title" content="Carson Pass (SR-88, CA): live road conditions">
-  <meta property="og:description" content="Live SR-88 Carson Pass cameras, signs and chain control, Pioneer to the Nevada line (CA), 8,574 ft. Check before you drive.">
+  <meta property="og:description" content="Live SR-88 Carson Pass signs and chain control, Pioneer to the Nevada line (CA), 8,574 ft. Check before you drive.">
   <meta property="og:url" content="https://highwaypass.github.io/carson-pass/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://highwaypass.github.io/og/carson-pass.png?v=29aac896f8">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Map showing Carson Pass on SR-88">
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Sierra Nevada & Tahoe","item":"https://highwaypass.github.io/regions/sierra/"},{"@type":"ListItem","position":3,"name":"Carson Pass","item":"https://highwaypass.github.io/carson-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Carson Pass Road Conditions, Cameras & Chain Control · SR-88","url":"https://highwaypass.github.io/carson-pass/","description":"Live SR-88 Carson Pass cameras, signs and chain control, Pioneer to the Nevada line (CA), 8,574 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Carson Pass (SR-88)","geo":{"@type":"GeoCoordinates","latitude":38.69,"longitude":-119.99}}}]</script>
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Sierra Nevada & Tahoe","item":"https://highwaypass.github.io/regions/sierra/"},{"@type":"ListItem","position":3,"name":"Carson Pass","item":"https://highwaypass.github.io/carson-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Carson Pass Road Conditions & Chain Control · SR-88","url":"https://highwaypass.github.io/carson-pass/","description":"Live SR-88 Carson Pass signs and chain control, Pioneer to the Nevada line (CA), 8,574 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Carson Pass (SR-88)","geo":{"@type":"GeoCoordinates","latitude":38.69,"longitude":-119.99}}}]</script>
   <link rel="icon" href="../assets/favicon.svg?v=5b8be65739" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=3bc79a91f9">
-  <link rel="stylesheet" href="../assets/corridor.css?v=88380db25e">
+  <link rel="stylesheet" href="../assets/corridor.css?v=0e9ccbc0a9">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -33,21 +33,21 @@
         <nav class="crumbs" aria-label="Breadcrumb"><a class="homeLink" href="../">&larr; All passes</a><a class="homeLink" href="../regions/sierra/">Sierra Nevada &amp; Tahoe</a></nav>
         <div class="heroText">
           <h1>Carson Pass <span class="h1Route">SR-88 · CA</span></h1>
-          <p class="subtitle">Live traffic cameras, message signs and chain-control status on SR-88 from Pioneer to the Nevada line, in road order. Summit 8,574 ft. Also called Highway 88 Carson Pass.</p>
+          <p class="subtitle">Live message signs and chain-control status on SR-88 from Pioneer to the Nevada line, in road order. Summit 8,574 ft.</p>
         </div>
       </div>
       <div class="statusStrip" aria-live="polite">
-        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip hidden" id="camCount">-- cams</span>
         <span class="chip" id="cmsCount">-- signs</span>
         <span class="chip chain" id="chainChip">Chains --</span>
         <span id="lastUpdated">Loading…</span>
       </div>
     </section>
 
-    <div class="colsHeader" aria-hidden="true">
-      <div>Eastbound Web Cams + Signs</div>
+    <p class="noCams">Caltrans publishes no cameras on this stretch of SR-88. Message signs show here when they are on, and chain control is marked on the landmarks below.</p><div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Signs</div>
       <div>Landmarks</div>
-      <div>Westbound Web Cams + Signs</div>
+      <div>Westbound Signs</div>
     </div>
     <section id="corridorRows"></section>
     <div id="error" class="error hidden" role="status"></div>
@@ -78,12 +78,12 @@
       </ul>
       <h2>Data</h2>
       <ul>
-        <li>Caltrans CWWP2 feeds (D10): cameras, message signs, chain controls, loaded live by your browser.</li>
+        <li>Caltrans CWWP2 feeds (D10): message signs, chain controls, loaded live by your browser.</li>
       </ul>
       <p>Camera images refresh every 2 minutes.</p>
       <section class="disclaimer" aria-labelledby="disclaimerHeading">
         <h2 id="disclaimerHeading">Disclaimer</h2>
-        <p>This site is independent. It is not affiliated with or endorsed by Caltrans, CDOT, ODOT, WSDOT, NMDOT or any other state transportation department.</p>
+        <p>This site is independent. It is not affiliated with or endorsed by Caltrans, CDOT, NMDOT, ODOT, WSDOT, UDOT, NDOT, ITD, MDT, WYDOT or any other state transportation department.</p>
         <p>Cameras, message signs and chain status are shown as each agency publishes them. They may be delayed, missing or wrong, and a camera that is offline can keep showing an old image. Everything here is provided as is, without warranty of any kind.</p>
         <p><strong>Before you travel, check the official road conditions above or call 511. Don't use this site while driving.</strong></p>
         <p>Site code: <a href="../LICENSE.txt">MIT License</a>. Camera images, sign messages and road data belong to the agencies that publish them.</p>
@@ -91,7 +91,7 @@
       </section>
     </footer>
   </main>
-  <script id="segment" type="application/json">{"heading":"SR-88 Eastbound / Westbound: Pioneer to the Nevada line (Carson Pass)","route":"SR-88","axis":"lon","order":"asc","bbox":{"minLat":38.45,"maxLat":38.88,"minLon":-120.56,"maxLon":-119.75},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Pioneer","hint":"OK Corral","lat":38.477,"lon":-120.5243},{"name":"Dew Drop","hint":"Chain checkpoint","lat":38.5143,"lon":-120.4825},{"name":"Cook's Station","hint":"","lat":38.528,"lon":-120.43},{"name":"Ham's Station","hint":"","lat":38.5446,"lon":-120.374},{"name":"Lumber Yard","hint":"","lat":38.552,"lon":-120.3},{"name":"Iron Mountain Rd","hint":"Peddler Hill","lat":38.625,"lon":-120.199},{"name":"Silver Lake","hint":"","lat":38.6677,"lon":-120.1222},{"name":"Kirkwood","hint":"Carson Spur","lat":38.7004,"lon":-120.0782},{"name":"Caples Lake","hint":"","lat":38.7065,"lon":-120.043},{"name":"Carson Pass","hint":"Summit · 8,574 ft","lat":38.6944,"lon":-119.9894},{"name":"Red Lake","hint":"Hope Valley","lat":38.7136,"lon":-119.9552},{"name":"Picketts Junction","hint":"SR-89 north","lat":38.7767,"lon":-119.9227},{"name":"Woodfords","hint":"SR-89 south","lat":38.7783,"lon":-119.8191},{"name":"Nevada state line","hint":"Paynesville","lat":38.8421,"lon":-119.7792}],"sources":[{"type":"caltrans","districts":[10],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (SR-88)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=88"}]}</script>
-  <script src="../assets/corridor.js?v=b6fd423b0c"></script>
+  <script id="segment" type="application/json">{"heading":"SR-88 Eastbound / Westbound: Pioneer to the Nevada line (Carson Pass)","route":"SR-88","axis":"lon","order":"asc","bbox":{"minLat":38.45,"maxLat":38.88,"minLon":-120.56,"maxLon":-119.75},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Pioneer","hint":"OK Corral","lat":38.477,"lon":-120.5243},{"name":"Dew Drop","hint":"Chain checkpoint","lat":38.5143,"lon":-120.4825},{"name":"Cook's Station","hint":"","lat":38.528,"lon":-120.43},{"name":"Ham's Station","hint":"","lat":38.5446,"lon":-120.374},{"name":"Lumber Yard","hint":"","lat":38.552,"lon":-120.3},{"name":"Iron Mountain Rd","hint":"Peddler Hill","lat":38.625,"lon":-120.199},{"name":"Silver Lake","hint":"","lat":38.6677,"lon":-120.1222},{"name":"Kirkwood","hint":"Carson Spur","lat":38.7004,"lon":-120.0782},{"name":"Caples Lake","hint":"","lat":38.7065,"lon":-120.043},{"name":"Carson Pass","hint":"Summit · 8,574 ft","lat":38.6944,"lon":-119.9894},{"name":"Red Lake","hint":"Hope Valley","lat":38.7136,"lon":-119.9552},{"name":"Picketts Junction","hint":"SR-89 north","lat":38.7767,"lon":-119.9227},{"name":"Woodfords","hint":"SR-89 south","lat":38.7783,"lon":-119.8191},{"name":"Nevada state line","hint":"Paynesville","lat":38.8421,"lon":-119.7792}],"sources":[{"type":"caltrans","districts":[10],"cctv":false,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (SR-88)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=88"}]}</script>
+  <script src="../assets/corridor.js?v=86ab6156bf"></script>
 </body>
 </html>

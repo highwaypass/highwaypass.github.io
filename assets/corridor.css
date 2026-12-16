@@ -16,6 +16,16 @@
   padding: 0 8px;
 }
 
+.noCams {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  font-size: 0.89rem;
+}
+
 #corridorRows {
   margin-top: 8px;
   display: flex;

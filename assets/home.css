@@ -188,7 +188,7 @@
 
 .tileMap {
   position: absolute;
-  inset: -24px -16px;
+  inset: -24px -12px;
   overflow: hidden;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent);
@@ -198,10 +198,10 @@
 .tileMap svg {
   position: absolute;
   top: 24px;
-  right: 16px;
+  right: 12px;
   bottom: 24px;
-  left: 16px;
-  width: calc(100% - 32px);
+  left: 12px;
+  width: calc(100% - 24px);
   height: calc(100% - 48px);
   overflow: visible;
 }

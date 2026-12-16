@@ -756,6 +756,8 @@
       els.cmsCount.textContent = `${signs.length} signs`;
       // Pages whose sources can't carry signs (camera snapshots only) hide the chip.
       els.cmsCount.classList.toggle("hidden", !SEG.sources.some((s) => s.type !== "static" && s.cms !== false));
+      // Pages whose sources carry no cameras (cctv: false everywhere) hide the camera chip.
+      els.camCount.classList.toggle("hidden", !SEG.sources.some((s) => s.type === "static" || s.cctv !== false));
       renderChainChip(chains, SEG.sources.some((s) => s.chains));
       els.lastUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
 
