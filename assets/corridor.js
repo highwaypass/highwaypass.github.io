@@ -252,11 +252,18 @@
     const base = src.api || "https://api-511x-co.carsprogram.org";
     const route = src.route || SEG.route;
     const errors = [];
+    // Route names vary between layers and even within one ("US 24", "US-24"),
+    // so compare them with spaces and hyphens removed.
+    const normRoute = (s) => String(s || "").toUpperCase().replace(/[\s-]+/g, "");
+    const want = normRoute(route);
     const onRoute = (f) => {
       const p = f?.properties || {};
       const [lon, lat] = f?.geometry?.coordinates || [];
-      return p.route === route && inBox(lat, lon) ? { p, lat, lon } : null;
+      return normRoute(p.route) === want && inBox(lat, lon) ? { p, lat, lon } : null;
     };
+    // "US-6" → /^US[\s-]?6\b/: chain tooltips start "US 6 in both directions".
+    const [, rPrefix = "", rNum = route] = /^([A-Za-z]+)[\s-]*(.*)$/.exec(route) || [];
+    const routeStart = new RegExp(`^${escapeRe(rPrefix)}[\\s-]?${escapeRe(rNum)}\\b`, "i");
 
     const cameras = (payload) => (payload?.features || []).flatMap((f) => {
       const at = onRoute(f);
@@ -305,7 +312,7 @@
       (payload?.features || []).forEach((f) => {
         const p = f?.properties || {};
         const text = stripTags(p.tooltip || p.title);
-        if (!new RegExp(`^${escapeRe(route)}\\b`, "i").test(text)) return;
+        if (!routeStart.test(text)) return;
         const coords = flatCoords(f.geometry).filter(([lon, lat]) => inBox(lat, lon));
         if (!coords.length) return;
         const truck = /commercial|CMV/i.test(text);

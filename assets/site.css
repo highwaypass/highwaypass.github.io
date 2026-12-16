@@ -68,36 +68,46 @@
 /* Shared tokens and base styles for every page of the site. */
 
 :root {
-  --bg-1: #f6efe4;
-  --bg-2: #d9ecff;
-  --glow-1: #f3bda7;
-  --glow-2: #8cc9f7;
-  --ink: #1d2a3a;
-  --ink-soft: #435a70;
-  --surface: #ffffffd1;
-  --surface-strong: #ffffffde;
-  --surface-soft: #ffffffb5;
-  --border: #1d2a3a24;
-  --accent: #0f766e;
-  --accent-bg: #0f766e14;
-  --accent-border: #0f766e33;
-  --accent-2: #ea580c;
-  --warn-bg: #fff0e8;
-  --warn-ink: #8a2e00;
-  --warn-border: #ea580c55;
-  --shadow: 0 14px 30px #1d2a3a18;
-  --link: #0f5e8a;
+  /* Palette A, "guide sign": cool sign-white page, near-black ink, highway guide-sign
+     green accent, sign yellow / orange / stop red for chain control. Flat page:
+     the glows match the background. */
+  --bg-1: #eef0ec;
+  --bg-2: #e4e7e2;
+  --glow-1: #eef0ec;
+  --glow-2: #e4e7e2;
+  --ink: #121417;
+  --ink-soft: #4a5058;
+  --surface: #ffffffd9;
+  --surface-strong: #ffffffeb;
+  --surface-soft: #ffffffc0;
+  --border: #12141724;
+  --accent: #006b3f;
+  --accent-bg: #006b3f14;
+  --accent-border: #006b3f33;
+  --accent-2: #f08a00;
+  --warn-bg: #fff3e3;
+  --warn-ink: #8a3b00;
+  --warn-border: #f08a0066;
+  --shadow: 0 10px 24px #12141714;
+  --link: #0b4f8a;
+
+  /* Map behind the phone region tiles (home.css .tileMap). */
+  --tile-glass: #ffffffcc;
+  --tm-land: #fbfcfa;
+  --tm-edge: #b8bdb5;
+  --tm-road-opacity: 0.55;
+  --tm-label: #a9aea6;
 
   /* Chain-control levels (also used by the home map legend). */
-  --cc-none: #15803d;
-  --cc-r1: #d97706;
-  --cc-r2: #c2410c;
-  --cc-r3: #b91c1c;
+  --cc-none: #00843d;
+  --cc-r1: #b07800;
+  --cc-r2: #d35400;
+  --cc-r3: #c8102e;
 
-  /* Chain-control frequency: the same colors as FREQ in tools/build.py (map dots). */
-  --freq-frequent: #c2410c;
-  --freq-occasional: #f59e0b;
-  --freq-rare: #fde047;
+  /* Chain-control frequency: the same colors as FREQ in tools/schematic.py (map peaks). */
+  --freq-frequent: #c8102e;
+  --freq-occasional: #f08a00;
+  --freq-rare: #ffd200;
 
   --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", Menlo, monospace;
@@ -105,29 +115,35 @@
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Night asphalt: neutral charcoal, off-white ink, the same hues lifted for dark. */
   :root {
-    --bg-1: #0e141c;
-    --bg-2: #142231;
-    --glow-1: #3a2a2a;
-    --glow-2: #13324d;
-    --ink: #e6edf5;
-    --ink-soft: #9fb2c6;
-    --surface: #1a2431d9;
-    --surface-strong: #1a2431e8;
-    --surface-soft: #1a2431c0;
-    --border: #e6edf524;
-    --accent: #5eead4;
-    --accent-bg: #5eead414;
-    --accent-border: #5eead440;
-    --warn-bg: #3a1d0f;
-    --warn-ink: #fdba8c;
-    --warn-border: #ea580c88;
-    --shadow: 0 14px 30px #00000055;
-    --link: #7cc4f0;
-    --cc-none: #4ade80;
-    --cc-r1: #fbbf24;
-    --cc-r2: #fb923c;
-    --cc-r3: #f87171;
+    --bg-1: #121417;
+    --bg-2: #181b1f;
+    --glow-1: #121417;
+    --glow-2: #181b1f;
+    --ink: #ecede8;
+    --ink-soft: #a3a8ae;
+    --surface: #1e2125d9;
+    --surface-strong: #1e2125eb;
+    --surface-soft: #1e2125c0;
+    --border: #ecede824;
+    --tile-glass: #1e2125cc;
+    --tm-land: #1a1d21;
+    --tm-edge: #3a3f45;
+    --tm-road-opacity: 0.7;
+    --tm-label: #5b6168;
+    --accent: #3ccf8e;
+    --accent-bg: #3ccf8e14;
+    --accent-border: #3ccf8e40;
+    --warn-bg: #3a240a;
+    --warn-ink: #ffc27a;
+    --warn-border: #f08a0088;
+    --shadow: 0 10px 24px #00000066;
+    --link: #7cb8f0;
+    --cc-none: #3ddc84;
+    --cc-r1: #ffd23f;
+    --cc-r2: #ff9a3c;
+    --cc-r3: #ff5c6c;
     color-scheme: dark;
   }
 }
@@ -355,7 +371,7 @@ h1 {
   border-radius: 18px;
   box-shadow: var(--shadow);
   overflow: hidden;
-  background: #c9d3dc;
+  background: #d5d8d2;
 }
 
 .aboutBanner img {
@@ -363,4 +379,16 @@ h1 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Breadcrumb links in the hero (pass pages): home, then the region. */
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Data notes quote full source URLs, which must wrap on phones. */
+.siteFooter li a {
+  overflow-wrap: anywhere;
 }

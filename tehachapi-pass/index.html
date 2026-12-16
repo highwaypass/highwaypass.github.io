@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef0ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <title>Tehachapi Pass Cameras &amp; Road Conditions · SR-58 CA</title>
+  <meta name="description" content="Live SR-58 Tehachapi Pass cameras and signs, Bakersfield to Mojave (CA), 4,064 ft. Also called Highway 58 Tehachapi. Check before you drive.">
+  <link rel="canonical" href="https://highwaypass.github.io/tehachapi-pass/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highway Pass Conditions">
+  <meta property="og:title" content="Tehachapi Pass (SR-58, CA): live road conditions">
+  <meta property="og:description" content="Live SR-58 Tehachapi Pass cameras and signs, Bakersfield to Mojave (CA), 4,064 ft. Also called Highway 58 Tehachapi. Check before you drive.">
+  <meta property="og:url" content="https://highwaypass.github.io/tehachapi-pass/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://highwaypass.github.io/og/tehachapi-pass.png?v=47995b35e8">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Map showing Tehachapi Pass on SR-58">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Southern California","item":"https://highwaypass.github.io/regions/socal/"},{"@type":"ListItem","position":3,"name":"Tehachapi Pass","item":"https://highwaypass.github.io/tehachapi-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Tehachapi Pass Cameras & Road Conditions · SR-58 CA","url":"https://highwaypass.github.io/tehachapi-pass/","description":"Live SR-58 Tehachapi Pass cameras and signs, Bakersfield to Mojave (CA), 4,064 ft. Also called Highway 58 Tehachapi. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Tehachapi Pass (SR-58)","geo":{"@type":"GeoCoordinates","latitude":35.1,"longitude":-118.3}}}]</script>
+  <link rel="icon" href="../assets/favicon.svg?v=5b8be65739" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=3bc79a91f9">
+  <link rel="stylesheet" href="../assets/corridor.css?v=88380db25e">
+  <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <nav class="crumbs" aria-label="Breadcrumb"><a class="homeLink" href="../">&larr; All passes</a><a class="homeLink" href="../regions/socal/">Southern California</a></nav>
+        <div class="heroText">
+          <h1>Tehachapi Pass <span class="h1Route">SR-58 · CA</span></h1>
+          <p class="subtitle">Live traffic cameras and message signs on SR-58 from Bakersfield to Mojave, in road order. Summit 4,064 ft. Also called Highway 58 Tehachapi, Tehachapi Summit.</p>
+        </div>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain hidden" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Web Cams + Signs</div>
+      <div>Landmarks</div>
+      <div>Westbound Web Cams + Signs</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Tehachapi Pass</h2>
+      <p>Tehachapi Pass carries SR-58, a major truck route between Bakersfield and Mojave, over the Tehachapi Mountains; the highway tops out at 4,064 ft at Tehachapi Summit. Chain control is rare here and the road closes in major storms; Caltrans publishes no chain-control points for SR-58, so check QuickMap for restrictions.</p>
+      <p>How often chain control is posted: only major storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Bakersfield</li><li>Towerline Rd</li><li>Keene</li><li>Tehachapi</li><li>Tehachapi Summit</li><li>Cameron Rd</li><li>Cache Creek</li><li>Mojave</li></ul>
+      <p>On the map: <a href="../regions/socal/">Southern California</a>, with the other passes in the region.</p>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../tejon-pass/">Grapevine (Tejon Pass)</a> <span class="nearMeta">I-5 · CA</span></li>
+        <li><a href="../cajon-pass/">Cajon Pass</a> <span class="nearMeta">I-15 · CA</span></li>
+        <li><a href="../rim-of-the-world/">Rim of the World Highway</a> <span class="nearMeta">SR-18 · CA</span></li>
+        <li><a href="../deadman-summit/">Deadman Summit</a> <span class="nearMeta">US-395 · CA</span></li>
+        <li><a href="../conway-summit/">Conway Summit</a> <span class="nearMeta">US-395 · CA</span></li>
+      </ul>
+    </section>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="https://roads.dot.ca.gov/roadscell.php?roadnumber=58" rel="noopener">Caltrans road conditions (SR-58)</a></li>
+        <li><a href="https://quickmap.dot.ca.gov/" rel="noopener">Caltrans QuickMap</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>Caltrans CWWP2 feeds (D6, D9): cameras, message signs, loaded live by your browser.</li>
+      </ul>
+      <p>Camera images refresh every 2 minutes.</p>
+      <section class="disclaimer" aria-labelledby="disclaimerHeading">
+        <h2 id="disclaimerHeading">Disclaimer</h2>
+        <p>This site is independent. It is not affiliated with or endorsed by Caltrans, CDOT, ODOT, WSDOT, NMDOT or any other state transportation department.</p>
+        <p>Cameras, message signs and chain status are shown as each agency publishes them. They may be delayed, missing or wrong, and a camera that is offline can keep showing an old image. Everything here is provided as is, without warranty of any kind.</p>
+        <p><strong>Before you travel, check the official road conditions above or call 511. Don't use this site while driving.</strong></p>
+        <p>Site code: <a href="../LICENSE.txt">MIT License</a>. Camera images, sign messages and road data belong to the agencies that publish them.</p>
+        <p class="footerLinks"><a href="../about/">About this site</a> · <a href="https://github.com/highwaypass/highwaypass.github.io/issues/new?template=report-a-problem.yml&amp;title=Tehachapi+Pass%3A+&amp;page=Tehachapi+Pass" rel="noopener">Report a problem with this page</a></p>
+      </section>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"heading":"SR-58 Eastbound / Westbound: Bakersfield to Mojave (Tehachapi Pass)","route":"SR-58","axis":"lon","order":"asc","bbox":{"minLat":34.98,"maxLat":35.4,"minLon":-118.97,"maxLon":-118.1},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Bakersfield","hint":"Fairfax Rd","lat":35.3523,"lon":-118.9326},{"name":"Towerline Rd","hint":"Edison","lat":35.3301,"lon":-118.8074},{"name":"Keene","hint":"Broome Rd","lat":35.2006,"lon":-118.5219},{"name":"Tehachapi","hint":"Tehachapi Blvd","lat":35.1325,"lon":-118.4487},{"name":"Tehachapi Summit","hint":"Summit · 4,064 ft","lat":35.1254,"lon":-118.4107},{"name":"Cameron Rd","hint":"","lat":35.0968,"lon":-118.3031},{"name":"Cache Creek","hint":"","lat":35.1174,"lon":-118.212},{"name":"Mojave","hint":"SR-14","lat":35.0526,"lon":-118.1739}],"sources":[{"type":"caltrans","districts":[6,9],"cctv":true,"cms":true,"chains":false}],"links":[{"label":"Caltrans road conditions (SR-58)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=58"}]}</script>
+  <script src="../assets/corridor.js?v=b6fd423b0c"></script>
+</body>
+</html>

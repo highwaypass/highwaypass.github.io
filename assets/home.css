@@ -1,4 +1,4 @@
-/* Home page: pass map and lists. Needs site.css first. */
+/* Home page, region pages and stub pass pages: maps, tiles and lists. Needs site.css first. */
 
 .hero .intro {
   margin: 4px 0 0;
@@ -6,79 +6,402 @@
   font-size: 0.9rem;
 }
 
-/* ---------------------------------------------------------------- map */
+/* ---------------------------------------------------------------- maps */
 
-/* The map keeps its light "paper" palette in both themes. */
+/* The schematic maps keep their light "paper" palette in both themes. */
 .mapFrame {
   margin: 16px 0 0;
   border: 1px solid var(--border);
   border-radius: 18px;
   box-shadow: var(--shadow);
   overflow: hidden;
-  background: #e3eef6;
+  background: #f3f4f1;
+  color: #121417;
 }
 
-.passMap {
+.schematic {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.mapFrame figcaption {
-  padding: 8px 14px 10px;
+.mapBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px 0;
+}
+
+.mapBar p,
+.mapFrame figcaption p {
+  margin: 0;
+  color: #4a5058;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+/* Passes and exit arrows are links. */
+.schematic a {
+  cursor: pointer;
+}
+
+/* Desktop map: hidden region zones lie under everything, so a click that
+   misses a pass opens the region. Roads, towns, tags and the legend let
+   clicks through; pass links sit on top and win. */
+.homeMap .casing,
+.homeMap .road,
+.homeMap circle.town,
+.homeMap text.town,
+.homeMap .shield,
+.homeMap .hwyTag,
+.homeMap .legend {
+  pointer-events: none;
+}
+
+.schematic a.zone:focus-visible path {
+  stroke: #0b4f8a;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+
+.schematic a.pass .peak,
+.schematic a.pass .peakFill {
+  transition: stroke-width 0.15s ease;
+}
+
+.schematic a.pass:hover .lbl,
+.schematic a.pass:focus-visible .lbl {
+  fill: #0b4f8a;
+  text-decoration: underline;
+}
+
+.schematic a.pass:hover path.peak,
+.schematic a.pass:focus-visible path.peak {
+  stroke-width: 2.8;
+}
+
+.schematic a:focus-visible {
+  outline: none;
+}
+
+.schematic a.pass:focus-visible rect.hit {
+  stroke: #0b4f8a;
+  stroke-width: 2.5;
+  stroke-dasharray: 4 3;
+}
+
+.schematic a.exit circle {
+  transition: fill 0.15s ease;
+}
+
+.schematic a.exit:hover circle,
+.schematic a.exit:focus-visible circle {
+  fill: #00502f;
+}
+
+.schematic a.exit:focus-visible circle {
+  stroke: #0b4f8a;
+  stroke-width: 4;
+}
+
+/* All / Frequent: passes that are not frequent fade on the map. */
+[data-filter="frequent"] .schematic .pass:not(.frequent) {
+  opacity: 0.18;
+}
+
+.filterChips {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.filterChips[hidden] {
+  display: none;
+}
+
+.filterChip {
+  font: 600 0.8rem var(--font-sans);
+  color: var(--ink);
   background: var(--surface-strong);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.mapFrame .filterChip {
+  color: #121417;
+  background: #fff;
+  border-color: #c7cac4;
+}
+
+.filterChip[aria-pressed="true"],
+.mapFrame .filterChip[aria-pressed="true"] {
+  color: #fff;
+  background: #121417;
+  border-color: #121417;
+}
+
+.filterChip:focus-visible,
+.regionTile:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.peakIcon {
+  display: inline-block;
+  flex: none;
+  vertical-align: -2px;
+}
+
+/* ---------------------------------------------------------------- home: map or tiles */
+
+.regionPicker {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .homeMapFrame {
+    display: none;
+  }
+
+  .regionPicker {
+    display: block;
+    margin-top: 16px;
+  }
+}
+
+.tileHint {
+  margin: 0 0 8px;
   color: var(--ink-soft);
   font-family: var(--font-mono);
   font-size: 0.72rem;
 }
 
-.passMap .pass.live {
+/* A faint map of states and Interstates behind the tiles, warped by
+   tools/tile_map.py so each region lies under its own tile. Its viewBox is the
+   4x4 tile grid, stretched over the list; the wrapper lets it run 24px past the
+   grid at the top and bottom (faded) and to the page edge at the sides. */
+.tileStage {
+  position: relative;
+}
+
+.tileMap {
+  position: absolute;
+  inset: -24px -16px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+
+.tileMap svg {
+  position: absolute;
+  top: 24px;
+  right: 16px;
+  bottom: 24px;
+  left: 16px;
+  width: calc(100% - 32px);
+  height: calc(100% - 48px);
+  overflow: visible;
+}
+
+.tileMap path {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.tmLand {
+  fill: var(--tm-land);
+  stroke: var(--tm-edge);
+  stroke-width: 1;
+}
+
+.tmRoad {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-opacity: var(--tm-road-opacity);
+}
+
+.regionTiles {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
+}
+
+.tileLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tm-label);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+
+.regionTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  min-height: 78px;
+  padding: 9px 9px 8px;
+  border: 1.5px solid #c7cac4;
+  border-radius: 12px;
+  background: var(--tile-glass);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.regionTile:hover {
+  border-color: var(--accent);
+}
+
+.tileName {
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.tileStates {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- region page */
+
+.heroText .subtitle {
+  margin: 3px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.dotChip {
+  text-decoration: none;
+  padding: 4px 10px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+}
+
+.regionBody {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+@media (max-width: 820px) {
+  .regionBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .regionMapFrame {
+    max-width: 440px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+.regionMapFrame figcaption {
+  margin: 0 14px;
+  padding: 10px 0 12px;
+  border-top: 1px solid #c7cac4;
+}
+
+.mapLegend {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 4px 12px;
+  font-size: 0.78rem;
+}
+
+.mapLegend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mapLegend .key {
+  flex: none;
+  display: inline-block;
+  width: 22px;
+}
+
+.key.interstate { height: 6px; background: #0032a0; }
+.key.hwy { height: 4px; background: #9ba1a8; }
+.key.exit {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #006b3f;
+  color: #fff;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+}
+
+.passList h2 {
+  margin: 16px 0 8px;
+  font-size: 1.15rem;
+}
+
+[data-filter="frequent"] .passList li.pass:not(.frequent) {
+  display: none;
+}
+
+.filterNote {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.linkButton {
+  font: inherit;
+  color: var(--link);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.passMap .pass.live .dot {
-  transition: r 0.15s ease, stroke-width 0.15s ease;
+/* ---------------------------------------------------------------- stub pass page */
+
+.stubBody {
+  max-width: 46rem;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  line-height: 1.5;
 }
 
-.passMap .pass.live:hover .dot,
-.passMap .pass.live:focus-visible .dot {
-  r: 9.5px;
-  stroke-width: 2.4;
+.stubBody p {
+  margin: 0 0 8px;
 }
 
-.passMap .pass.live:hover .name,
-.passMap .pass.live:focus-visible .name {
-  text-decoration: underline;
-  fill: #0f5e8a;
+.stubNote {
+  font-size: 1.1rem;
+  font-weight: 600;
 }
 
-.passMap .pass.live:focus-visible {
-  outline: none;
-}
-
-.passMap .pass.live:focus-visible .hit {
-  stroke: #0f5e8a;
-  stroke-width: 3;
-  stroke-dasharray: 4 3;
-}
-
-.passMap .pass.soon text {
-  opacity: 0.72;
-}
-
-/* Phones: the map is an overview only; the lists below do the navigating. */
-@media (max-width: 820px) {
-  .passMap .pass text,
-  .passMap rect.hit,
-  .passMap .leader,
-  .passMap .legend,
-  .passMap .credit {
-    display: none;
-  }
-
-  .passMap .dot {
-    r: 11px;
-  }
+.stubPage h1 .peakIcon {
+  vertical-align: -1px;
 }
 
 /* ---------------------------------------------------------------- lists */
@@ -97,20 +420,30 @@
   color: var(--ink-soft);
 }
 
-.freq {
-  display: inline-block;
-  flex: none;
-  width: 11px;
-  height: 11px;
-  margin-right: 7px;
-  border-radius: 50%;
-  border: 1.5px solid #1d2a3a;
-  vertical-align: -1px;
+.sectionNote {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
 }
 
-.freq.frequent { background: var(--freq-frequent); }
-.freq.occasional { background: var(--freq-occasional); }
-.freq.rare { background: var(--freq-rare); }
+.sectionNote .onPhone {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .sectionNote .onDesktop {
+    display: none;
+  }
+
+  .sectionNote .onPhone {
+    display: inline;
+  }
+}
+
+.freq {
+  display: inline-block;
+  margin-right: 6px;
+}
 
 .cardGrid {
   list-style: none;
@@ -144,6 +477,20 @@
 .passCard:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.passCard.proposed {
+  border-left-color: var(--ink-soft);
+  box-shadow: none;
+}
+
+.passCard.proposed:hover,
+.passCard.proposed:focus-visible {
+  border-color: var(--accent);
+}
+
+.passCard.proposed .cardSource {
+  color: var(--ink-soft);
 }
 
 .cardName {
@@ -211,5 +558,8 @@
 }
 
 .legendList li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   padding: 1px 0;
 }

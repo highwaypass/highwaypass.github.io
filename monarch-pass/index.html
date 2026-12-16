@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef0ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <title>Monarch Pass Road Conditions, Cameras &amp; Chain Law · US-50</title>
+  <meta name="description" content="Live US-50 Monarch Pass cameras, signs and chain law, Sargents to Salida (CO), 11,312 ft. Also called US 50 Monarch Pass. Check before you drive.">
+  <link rel="canonical" href="https://highwaypass.github.io/monarch-pass/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highway Pass Conditions">
+  <meta property="og:title" content="Monarch Pass (US-50, CO): live road conditions">
+  <meta property="og:description" content="Live US-50 Monarch Pass cameras, signs and chain law, Sargents to Salida (CO), 11,312 ft. Also called US 50 Monarch Pass. Check before you drive.">
+  <meta property="og:url" content="https://highwaypass.github.io/monarch-pass/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://highwaypass.github.io/og/monarch-pass.png?v=ae2cbc4d54">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Map showing Monarch Pass on US-50">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Colorado Rockies","item":"https://highwaypass.github.io/regions/colorado/"},{"@type":"ListItem","position":3,"name":"Monarch Pass","item":"https://highwaypass.github.io/monarch-pass/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Monarch Pass Road Conditions, Cameras & Chain Law · US-50","url":"https://highwaypass.github.io/monarch-pass/","description":"Live US-50 Monarch Pass cameras, signs and chain law, Sargents to Salida (CO), 11,312 ft. Also called US 50 Monarch Pass. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Monarch Pass (US-50)","geo":{"@type":"GeoCoordinates","latitude":38.5,"longitude":-106.33}}}]</script>
+  <link rel="icon" href="../assets/favicon.svg?v=5b8be65739" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=3bc79a91f9">
+  <link rel="stylesheet" href="../assets/corridor.css?v=88380db25e">
+  <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <nav class="crumbs" aria-label="Breadcrumb"><a class="homeLink" href="../">&larr; All passes</a><a class="homeLink" href="../regions/colorado/">Colorado Rockies</a></nav>
+        <div class="heroText">
+          <h1>Monarch Pass <span class="h1Route">US-50 · CO</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on US-50 from Sargents to Salida, in road order. Summit 11,312 ft. Also called US 50 Monarch Pass.</p>
+        </div>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Web Cams + Signs</div>
+      <div>Landmarks</div>
+      <div>Westbound Web Cams + Signs</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Monarch Pass</h2>
+      <p>Monarch Pass carries US 50 over the Continental Divide at 11,312 ft, between Gunnison and Salida. CDOT posts the Traction Law and Chain Law here in most winter storms.</p>
+      <p>How often chain control is posted: most winter storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Sargents</li><li>Monarch Pass</li><li>Garfield</li><li>Maysville</li><li>Poncha Springs</li><li>Salida</li></ul>
+      <p>On the map: <a href="../regions/colorado/">Colorado Rockies</a>, with the other passes in the region.</p>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../tennessee-pass/">Tennessee Pass</a> <span class="nearMeta">US-24 · CO</span></li>
+        <li><a href="../kenosha-pass/">Kenosha Pass</a> <span class="nearMeta">US-285 · CO</span></li>
+        <li><a href="../vail-pass/">Vail Pass</a> <span class="nearMeta">I-70 · CO</span></li>
+        <li><a href="../spooner-summit/">Spooner Summit</a> <span class="nearMeta">US-50 · NV</span></li>
+        <li><a href="../echo-summit/">Echo Summit</a> <span class="nearMeta">US-50 · CA</span></li>
+      </ul>
+    </section>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="https://www.codot.gov/travel/winter-driving/tractionlaw" rel="noopener">CDOT Traction Law and Chain Law</a></li>
+        <li><a href="https://www.cotrip.org/" rel="noopener">CDOT COtrip</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>CDOT COtrip feeds (US-50): cameras, message signs (shown as the sign images CDOT publishes), traction and chain law, loaded live by your browser.</li>
+      </ul>
+      <p>Camera images refresh every 2 minutes.</p>
+      <section class="disclaimer" aria-labelledby="disclaimerHeading">
+        <h2 id="disclaimerHeading">Disclaimer</h2>
+        <p>This site is independent. It is not affiliated with or endorsed by Caltrans, CDOT, ODOT, WSDOT, NMDOT or any other state transportation department.</p>
+        <p>Cameras, message signs and chain status are shown as each agency publishes them. They may be delayed, missing or wrong, and a camera that is offline can keep showing an old image. Everything here is provided as is, without warranty of any kind.</p>
+        <p><strong>Before you travel, check the official road conditions above or call 511. Don't use this site while driving.</strong></p>
+        <p>Site code: <a href="../LICENSE.txt">MIT License</a>. Camera images, sign messages and road data belong to the agencies that publish them.</p>
+        <p class="footerLinks"><a href="../about/">About this site</a> · <a href="https://github.com/highwaypass/highwaypass.github.io/issues/new?template=report-a-problem.yml&amp;title=Monarch+Pass%3A+&amp;page=Monarch+Pass" rel="noopener">Report a problem with this page</a></p>
+      </section>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"heading":"US 50 Eastbound / Westbound: Sargents to Salida (Monarch Pass)","route":"US-50","axis":"lon","order":"asc","bbox":{"minLat":38.38,"maxLat":38.6,"minLon":-106.45,"maxLon":-105.95},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Sargents","hint":"CR 888","lat":38.4161,"lon":-106.4107},{"name":"Monarch Pass","hint":"Summit · 11,312 ft · Continental Divide","lat":38.4969,"lon":-106.3254},{"name":"Garfield","hint":"Monarch ski area","lat":38.5469,"lon":-106.292},{"name":"Maysville","hint":"","lat":38.5355,"lon":-106.1947},{"name":"Poncha Springs","hint":"US 285","lat":38.5203,"lon":-106.0799},{"name":"Salida","hint":"Vandaveer Rd","lat":38.5131,"lon":-105.9776}],"sources":[{"type":"cotrip","route":"US-50","cctv":true,"cms":true,"chains":true}],"links":[{"label":"CDOT Traction Law and Chain Law","url":"https://www.codot.gov/travel/winter-driving/tractionlaw"}]}</script>
+  <script src="../assets/corridor.js?v=b6fd423b0c"></script>
+</body>
+</html>

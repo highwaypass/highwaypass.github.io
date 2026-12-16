@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef0ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)">
+  <title>Echo Summit Road Conditions, Cameras &amp; Chain Control · US-50</title>
+  <meta name="description" content="Live US-50 Echo Summit cameras, signs and chain control, Pollock Pines to South Lake Tahoe (CA), 7,382 ft. Check before you drive.">
+  <link rel="canonical" href="https://highwaypass.github.io/echo-summit/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Highway Pass Conditions">
+  <meta property="og:title" content="Echo Summit (US-50, CA): live road conditions">
+  <meta property="og:description" content="Live US-50 Echo Summit cameras, signs and chain control, Pollock Pines to South Lake Tahoe (CA), 7,382 ft. Check before you drive.">
+  <meta property="og:url" content="https://highwaypass.github.io/echo-summit/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://highwaypass.github.io/og/echo-summit.png?v=82ae9f1b93">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Map showing Echo Summit on US-50">
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Highway Pass Conditions","item":"https://highwaypass.github.io/"},{"@type":"ListItem","position":2,"name":"Sierra Nevada & Tahoe","item":"https://highwaypass.github.io/regions/sierra/"},{"@type":"ListItem","position":3,"name":"Echo Summit","item":"https://highwaypass.github.io/echo-summit/"}]},{"@context":"https://schema.org","@type":"WebPage","name":"Echo Summit Road Conditions, Cameras & Chain Control · US-50","url":"https://highwaypass.github.io/echo-summit/","description":"Live US-50 Echo Summit cameras, signs and chain control, Pollock Pines to South Lake Tahoe (CA), 7,382 ft. Check before you drive.","isPartOf":{"@type":"WebSite","name":"Highway Pass Conditions","url":"https://highwaypass.github.io/"},"about":{"@type":"Place","name":"Echo Summit (US-50)","geo":{"@type":"GeoCoordinates","latitude":38.81,"longitude":-120.03}}}]</script>
+  <link rel="icon" href="../assets/favicon.svg?v=5b8be65739" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=3bc79a91f9">
+  <link rel="stylesheet" href="../assets/corridor.css?v=88380db25e">
+  <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="heroTitle">
+        <nav class="crumbs" aria-label="Breadcrumb"><a class="homeLink" href="../">&larr; All passes</a><a class="homeLink" href="../regions/sierra/">Sierra Nevada &amp; Tahoe</a></nav>
+        <div class="heroText">
+          <h1>Echo Summit <span class="h1Route">US-50 · CA</span></h1>
+          <p class="subtitle">Live traffic cameras, message signs and chain-control status on US-50 from Pollock Pines to South Lake Tahoe, in road order. Summit 7,382 ft. Also called Highway 50 Echo Summit.</p>
+        </div>
+      </div>
+      <div class="statusStrip" aria-live="polite">
+        <span class="chip" id="camCount">-- cams</span>
+        <span class="chip" id="cmsCount">-- signs</span>
+        <span class="chip chain" id="chainChip">Chains --</span>
+        <span id="lastUpdated">Loading…</span>
+      </div>
+    </section>
+
+    <div class="colsHeader" aria-hidden="true">
+      <div>Eastbound Web Cams + Signs</div>
+      <div>Landmarks</div>
+      <div>Westbound Web Cams + Signs</div>
+    </div>
+    <section id="corridorRows"></section>
+    <div id="error" class="error hidden" role="status"></div>
+    <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
+
+    <section class="passInfo" aria-labelledby="aboutPassHeading">
+      <h2 id="aboutPassHeading">About Echo Summit</h2>
+      <p>Echo Summit carries US 50 over the Sierra Nevada at 7,382 ft, between Sacramento and South Lake Tahoe. Caltrans posts R1–R3 chain controls here in most winter storms, often with holding at Twin Bridges and Meyers.</p>
+      <p>How often chain control is posted: most winter storms.</p>
+      <h2>On this route</h2>
+      <ul class="routeList"><li>Pollock Pines</li><li>Riverton</li><li>Kyburz</li><li>Wrights Lake Rd</li><li>Strawberry</li><li>Twin Bridges</li><li>Sierra-at-Tahoe Rd</li><li>Echo Summit</li><li>Meyers</li><li>South Lake Tahoe</li><li>The Y</li><li>Ski Run Blvd</li></ul>
+      <p>On the map: <a href="../regions/sierra/">Sierra Nevada &amp; Tahoe</a>, with the other passes in the region.</p>
+      <h2>Nearby passes</h2>
+      <ul class="nearList">
+        <li><a href="../carson-pass/">Carson Pass</a> <span class="nearMeta">SR-88 · CA</span></li>
+        <li><a href="../kingsbury-grade/">Kingsbury Grade</a> <span class="nearMeta">NV-207 · NV</span></li>
+        <li><a href="../spooner-summit/">Spooner Summit</a> <span class="nearMeta">US-50 · NV</span></li>
+        <li><a href="../mt-rose/">Mt Rose Summit</a> <span class="nearMeta">NV-431 · NV</span></li>
+        <li><a href="../monarch-pass/">Monarch Pass</a> <span class="nearMeta">US-50 · CO</span></li>
+      </ul>
+    </section>
+
+    <footer class="siteFooter">
+      <h2>Official road conditions</h2>
+      <ul>
+        <li><a href="https://roads.dot.ca.gov/roadscell.php?roadnumber=50" rel="noopener">Caltrans road conditions (US-50)</a></li>
+        <li><a href="../regions/sierra/" rel="noopener">Nearby: Kingsbury Grade and Spooner Summit (NV)</a></li>
+        <li><a href="https://quickmap.dot.ca.gov/" rel="noopener">Caltrans QuickMap</a></li>
+      </ul>
+      <h2>Data</h2>
+      <ul>
+        <li>Caltrans CWWP2 feeds (D3): cameras, message signs, chain controls, loaded live by your browser.</li>
+      </ul>
+      <p>Camera images refresh every 2 minutes.</p>
+      <section class="disclaimer" aria-labelledby="disclaimerHeading">
+        <h2 id="disclaimerHeading">Disclaimer</h2>
+        <p>This site is independent. It is not affiliated with or endorsed by Caltrans, CDOT, ODOT, WSDOT, NMDOT or any other state transportation department.</p>
+        <p>Cameras, message signs and chain status are shown as each agency publishes them. They may be delayed, missing or wrong, and a camera that is offline can keep showing an old image. Everything here is provided as is, without warranty of any kind.</p>
+        <p><strong>Before you travel, check the official road conditions above or call 511. Don't use this site while driving.</strong></p>
+        <p>Site code: <a href="../LICENSE.txt">MIT License</a>. Camera images, sign messages and road data belong to the agencies that publish them.</p>
+        <p class="footerLinks"><a href="../about/">About this site</a> · <a href="https://github.com/highwaypass/highwaypass.github.io/issues/new?template=report-a-problem.yml&amp;title=Echo+Summit%3A+&amp;page=Echo+Summit" rel="noopener">Report a problem with this page</a></p>
+      </section>
+    </footer>
+  </main>
+  <script id="segment" type="application/json">{"heading":"US 50 Eastbound / Westbound: Pollock Pines to South Lake Tahoe (Echo Summit)","route":"US-50","axis":"lon","order":"asc","bbox":{"minLat":38.7,"maxLat":38.98,"minLon":-120.64,"maxLon":-119.93},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Pollock Pines","hint":"Sly Park Rd","lat":38.7568,"lon":-120.5905},{"name":"Riverton","hint":"Ice House Rd","lat":38.7686,"lon":-120.4464},{"name":"Kyburz","hint":"Sand Flat","lat":38.7742,"lon":-120.2958},{"name":"Wrights Lake Rd","hint":"Fred's Place","lat":38.7865,"lon":-120.2104},{"name":"Strawberry","hint":"Chain checkpoint","lat":38.7951,"lon":-120.1484},{"name":"Twin Bridges","hint":"Chain checkpoint","lat":38.8112,"lon":-120.1243},{"name":"Sierra-at-Tahoe Rd","hint":"Echo Lake","lat":38.8191,"lon":-120.0759},{"name":"Echo Summit","hint":"Summit · 7,382 ft","lat":38.8132,"lon":-120.0293},{"name":"Meyers","hint":"Pioneer Trail · SR-89 south","lat":38.8509,"lon":-120.023},{"name":"South Lake Tahoe","hint":"Pioneer Trail","lat":38.8583,"lon":-120.0119},{"name":"The Y","hint":"SR-89 north","lat":38.9133,"lon":-120.0046},{"name":"Ski Run Blvd","hint":"Stateline approach","lat":38.9486,"lon":-119.9572}],"sources":[{"type":"caltrans","districts":[3],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (US-50)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=50"},{"label":"Nearby: Kingsbury Grade and Spooner Summit (NV)","url":"../regions/sierra/"}]}</script>
+  <script src="../assets/corridor.js?v=b6fd423b0c"></script>
+</body>
+</html>
