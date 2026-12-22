@@ -23,7 +23,7 @@
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ebb3b3a8a3">
-  <link rel="stylesheet" href="../assets/corridor.css?v=211a80bcf6">
+  <link rel="stylesheet" href="../assets/corridor.css?v=8ec71cd5fa">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -33,10 +33,10 @@
       <div class="passId"><svg class="shield" viewBox="-10 -10 620 620" role="img" aria-label="US 50"><rect x="-10" y="-10" width="620" height="620" rx="60" fill="#fff"/><rect width="600" height="600" rx="50" fill="#000"/><g transform="translate(36 36) scale(0.88)"><path fill="#fff" d="M300 10c24 20 54 32 88 32 33 0 63-12 87-32l115 115c-21 30-34 67-34 106 0 29 7 56 18 80 10 21 16 44 16 69 0 88-72 160-160 160h-25c-42 0-80 19-105 50-25-31-63-50-105-50h-25c-88 0-160-72-160-160 0-25 6-48 16-69 11-24 18-51 18-80 0-39-13-76-34-106l115-115c24 20 54 32 87 32 34 0 64-12 88-32z"/></g><g fill="#000"><path transform="translate(111 170) scale(0.793 0.793)" d="M204 189c0 17-3 32-10 47-6 14-15 26-27 36-11 11-25 19-41 25-16 6-33 8-53 8-13 0-26-1-39-4-12-3-24-7-34-13l23-42c7 4 15 6 25 8 10 2 21 3 32 3 10 0 20-2 30-5 9-3 17-8 24-14 7-6 13-13 17-21 4-9 6-18 6-28 0-7-2-14-5-20-2-6-6-12-11-17-5-5-11-8-17-11-7-3-14-4-21-4-5 0-10 0-14 1-4 1-8 3-12 5-3 3-7 6-10 10-4 4-8 9-12 15l-48-13 8-155h172v47h-126l-3 50c11-4 19-6 26-7 6-1 13-2 20-2 14 0 27 3 39 8 12 6 23 13 32 22 9 9 16 20 21 32 5 13 8 26 8 39"/><path transform="translate(320 170) scale(0.793 0.793)" d="M213 150c0 24-3 47-9 69-5 22-14 39-24 53-17 22-41 33-73 33-21 0-38-4-52-13-14-8-25-22-34-40-6-13-11-29-15-47-4-18-6-37-6-55 0-24 3-47 9-69 5-21 14-38 24-53 9-11 19-19 31-25 13-6 28-8 45-8 19 0 36 4 49 13 13 8 25 22 35 40 6 14 11 29 14 47 4 18 6 37 6 55M165 150c0-17-1-32-4-47-3-14-8-27-14-37-4-7-10-13-16-17-6-3-14-5-23-6-11-1-21 2-29 8-8 6-14 16-19 29-4 9-7 20-9 33-2 12-3 25-3 37 0 17 2 32 5 47 3 15 7 27 13 37 5 7 11 13 17 17 7 4 15 6 24 6 12 0 21-3 28-9 7-6 14-16 19-29l4-14c2-6 3-11 4-17 1-7 2-13 2-19 1-6 1-13 1-19"/></g></svg>
         <div class="passText">
           <h1>Echo Summit<span class="srOnly"> US-50, CA</span></h1>
-          <p class="passDesc"><span id="camCount" data-generic="Live traffic cameras">Live traffic cameras</span>, <span id="cmsCount" data-generic="message signs">message signs</span> and chain-control status on US-50 from Pollock Pines to South Lake Tahoe, in road order.</p>
+          <p class="passDesc"><span id="camCount" data-generic="Traffic cameras">Traffic cameras</span>, <span id="cmsCount" data-generic="message signs">message signs</span> and chain-control status on US-50 from Pollock Pines to South Lake Tahoe, in road order.</p>
         </div>
       </div>
-      <div class="passStatus"><div class="elevSign" id="elevSign" role="img" aria-label="Elevation 7382 feet"><small>ELEVATION</small><b>7382 ft</b></div><div class="chainTile hidden" id="chainTile" aria-live="polite"></div></div>
+      <div class="passStatus"><div class="elevSign" id="elevSign" role="img" aria-label="Elevation 7382 feet"><small>ELEVATION</small><b>7382 ft</b></div><div class="chainTile hidden" id="chainTile" aria-live="polite"></div></div><p class="chainMeaning hidden" id="chainMeaning"></p>
     </header>
     <div id="error" class="error hidden" role="status"></div>
 <section class="wx hidden" id="summitWx" aria-label="Summit forecast" data-lat="38.81" data-lon="-120.0293" data-wfo="STO" data-x="94" data-y="69"></section>
@@ -78,7 +78,7 @@
       <ul>
         <li>Caltrans CWWP2 feeds (D3): cameras, message signs, chain controls, loaded live by your browser.</li>
       </ul>
-      <p>Camera images refresh every 2 minutes.</p>
+      <p>Camera images on or near your screen refresh every 2 minutes.</p>
       <section class="disclaimer" aria-labelledby="disclaimerHeading">
         <h2 id="disclaimerHeading">Disclaimer</h2>
         <p>This site is independent. It is not affiliated with or endorsed by Caltrans, CDOT, NMDOT, ODOT, WSDOT, UDOT, NDOT, ITD, MDT, WYDOT, ADOT or any other state transportation department.</p>
@@ -90,6 +90,6 @@
     </footer>
   </main>
   <script id="segment" type="application/json">{"heading":"US 50 Eastbound / Westbound: Pollock Pines to South Lake Tahoe (Echo Summit)","route":"US-50","axis":"lon","order":"asc","bbox":{"minLat":38.7,"maxLat":38.98,"minLon":-120.64,"maxLon":-119.93},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Pollock Pines","hint":"Sly Park Rd","lat":38.7568,"lon":-120.5905},{"name":"Riverton","hint":"Ice House Rd","lat":38.7686,"lon":-120.4464},{"name":"Kyburz","hint":"Sand Flat","lat":38.7742,"lon":-120.2958},{"name":"Wrights Lake Rd","hint":"Fred's Place","lat":38.7865,"lon":-120.2104},{"name":"Strawberry","hint":"Chain checkpoint","lat":38.7951,"lon":-120.1484},{"name":"Twin Bridges","hint":"Chain checkpoint","lat":38.8112,"lon":-120.1243},{"name":"Sierra-at-Tahoe Rd","hint":"Echo Lake","lat":38.8191,"lon":-120.0759},{"name":"Echo Summit","hint":"Summit · 7,382 ft","lat":38.8132,"lon":-120.0293},{"name":"Meyers","hint":"Pioneer Trail · SR-89 south","lat":38.8509,"lon":-120.023},{"name":"South Lake Tahoe","hint":"Pioneer Trail","lat":38.8583,"lon":-120.0119},{"name":"The Y","hint":"SR-89 north","lat":38.9133,"lon":-120.0046},{"name":"Ski Run Blvd","hint":"Stateline approach","lat":38.9486,"lon":-119.9572}],"sources":[{"type":"caltrans","districts":[3],"cctv":true,"cms":true,"chains":true}],"links":[{"label":"Caltrans road conditions (US-50)","url":"https://roads.dot.ca.gov/roadscell.php?roadnumber=50"},{"label":"Nearby: Kingsbury Grade and Spooner Summit (NV)","url":"../regions/sierra/"}]}</script>
-  <script src="../assets/corridor.js?v=68a0ed4292"></script>
+  <script src="../assets/corridor.js?v=ddcac626e9"></script>
 </body>
 </html>

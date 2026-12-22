@@ -152,6 +152,28 @@
   opacity: 0.55;
 }
 
+/* A picture more than two hours old must not look like the road now. */
+.item.old img {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+/* No picture to show: a slim row with the camera's name. */
+.item.down > a,
+.item.noPicture > a {
+  display: none;
+}
+
+.item.down,
+.item.noPicture {
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+
+.item.down .itemTitle {
+  color: var(--ink-soft);
+}
+
 .itemBody {
   padding: 9px 10px 10px;
 }
@@ -176,6 +198,11 @@
   font-family: var(--font-mono);
   font-size: 0.66rem;
   color: var(--ink-soft);
+}
+
+.itemMeta.warn {
+  color: var(--warn-ink);
+  font-weight: 600;
 }
 
 .item.cms .itemMeta {
@@ -372,8 +399,9 @@
 
 .passCard {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 10px 16px;
   padding: 12px 14px;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -456,6 +484,27 @@
 .elevSign b {
   font-size: 1.65rem;
   white-space: nowrap;
+}
+
+/* Pages with no chain source: a plain line, never a tile or a color. */
+.chainNote {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.chainNote a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+/* What the posted R level asks for: the last line of the header card. */
+.chainMeaning {
+  flex: 0 0 100%;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: right;
 }
 
 /* Chain tile: tire icon, title, detail. Hidden until a status is known. */
@@ -713,6 +762,15 @@
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
+  }
+
+  .passCard {
+    flex-wrap: nowrap;
+  }
+
+  .chainMeaning {
+    flex: none;
+    text-align: left;
   }
 
   .shield {

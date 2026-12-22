@@ -26,6 +26,7 @@
     camCount: $("camCount"),
     cmsCount: $("cmsCount"),
     chainTile: $("chainTile"),
+    chainMeaning: $("chainMeaning"),
     elevSign: $("elevSign"),
     lastUpdated: $("lastUpdated")
   };
@@ -137,6 +138,11 @@
     }
   };
 
+  // Caltrans sign text arrives HTML-escaped ("DON&apos;T"). One pass, so "&amp;lt;"
+  // becomes "&lt;" and no further; the result only ever goes into textContent.
+  const ENTITIES = { apos: "'", "#39": "'", quot: '"', lt: "<", gt: ">", amp: "&" };
+  const unescapeText = (s) => String(s).replace(/&(apos|#39|quot|lt|gt|amp);/gi, (_, name) => ENTITIES[name.toLowerCase()]);
+
   const caltransUrl = (district, kind) =>
     `https://cwwp2.dot.ca.gov/data/d${district}/${kind}/${kind}StatusD${String(district).padStart(2, "0")}.json`;
 
@@ -178,7 +184,8 @@
         const m = sign.message || {};
         const lines = (phase, n) => [1, 2, 3]
           .map((i) => m[phase]?.[`${phase}Line${i}`])
-          .filter((line) => line && line.trim());
+          .filter((line) => line && line.trim())
+          .map(unescapeText);
         const phase1 = lines("phase1");
         const phase2 = lines("phase2");
         if (!phase1.length && !phase2.length) return null;
@@ -597,6 +604,20 @@
     return svg;
   };
 
+  // What each level asks for, from
+  // https://dot.ca.gov/travel/winter-driving-tips/chain-controls (2026-12-21).
+  const CALTRANS_MEANING = {
+    1: "R-1: chains required, except on cars and light trucks under 6,000 lb with snow tires on at least two drive wheels. Those must carry chains.",
+    2: "R-2: chains required, except on 4WD/AWD with snow-tread tires on all four wheels. Those must carry chains.",
+    3: "R-3: chains required on all vehicles, no exceptions."
+  };
+
+  const setMeaning = (text) => {
+    if (!els.chainMeaning) return;
+    els.chainMeaning.textContent = text || "";
+    els.chainMeaning.classList.toggle("hidden", !text);
+  };
+
   // The tile under the pass name: the worst passenger level on the pass, trucks
   // and directions in the detail line. Green only when every chain feed loaded
   // and reported no restriction; a gap in the data never looks like an all-clear.
@@ -611,6 +632,7 @@
     const trucksOnly = all.level === 0 && Boolean(all.truck?.showAlone);
     const restricted = all.level > 0 || trucksOnly;
     if (!restricted && (failed.length || !chains.length)) {
+      setMeaning("");
       const agency = failed[0]?.agency || AGENCIES[SEG.sources.find((s) => s.chains)?.type];
       const line = el("span", "", [CHAIN_SCOPE, old.length === failed.length && old.length
         ? `none posted at ${msStamp(Math.min(...old))}` : ""].filter(Boolean).map((s) => `${s} · `).join(""));
@@ -647,6 +669,7 @@
     if (failed.length > old.length) detail.push("some data missing");
     if (CHAIN_SCOPE) detail.unshift(CHAIN_SCOPE);
     const level = all.level || (trucksOnly ? 1 : 0);
+    setMeaning(caltransStyle ? CALTRANS_MEANING[all.level] : "");
     const mark = caltransStyle && all.level ? `R${all.level}` : "";
 
     const text = el("div");
@@ -690,7 +713,7 @@
         : `Some data missing${lastFull ? ` · last full update ${msStamp(lastFull)}` : ""}`;
   };
 
-  // "14 live traffic cameras"; the generic wording stays if nothing loaded.
+  // "14 message signs"; the generic wording stays if nothing loaded.
   const setCount = (node, n, noun) => {
     if (node) node.textContent = n ? `${n} ${noun}${n === 1 ? "" : "s"}` : node.dataset.generic;
   };
@@ -753,38 +776,192 @@
     h.img.referrerPolicy = "no-referrer";
     h.img.width = 640;
     h.img.height = 480;
-    h.img.addEventListener("error", () => h.card.classList.add("stale"));
     h.link.append(h.img);
     h.card.append(h.link, h.body);
     h.body.append(h.meta);
+    Object.assign(h, { url: "", tried: "", src: "", at: null, down: false, failed: false, checked: false, busy: false, near: !watcher });
+    byCard.set(h.card, h);
+    watcher?.observe(h.card);
     return h;
   };
 
-  // First load sets src directly; refreshes preload the new frame and swap it
-  // in only when it has loaded, so cards don't flash or jump.
-  const setImage = (h, url) => {
-    if (!h.img.getAttribute("src")) {
-      h.img.src = url;
-      return;
+  // ---- camera pictures: load near the screen, spot "no feed" cards, show age
+
+  const IMAGE_TIMEOUT_MS = 60 * 1000; // phones on a slow connection still get their picture
+  const NEAR_PX = 1500; // load this far above and below the screen
+  const AGED_MS = 20 * 60 * 1000;
+  const OLD_MS = 2 * 60 * 60 * 1000;
+
+  // "No live camera" cards that have a size no real camera on that host uses.
+  // Colorado's real cameras are 352x240 too, so always match host and size.
+  // tools/check_site.py reads this table and checks it against every camera.
+  const CARD_SIZES = {
+    "511.idaho.gov": ["540x330"],
+    "udottraffic.utah.gov": ["540x330"],
+    "www.az511.gov": ["540x330"],
+    "www.nvroads.com": ["540x330", "352x240"]
+  };
+
+  // Hosts whose images the page may read (CORS): one fetch gives the date and the picture.
+  const CALTRANS_HOST = "cwwp2.dot.ca.gov";
+  const COTRIP_HOST = "cocam.carsprogram.org";
+  const READABLE = new Set([CALTRANS_HOST, COTRIP_HOST]);
+
+  // COtrip's CDN can hold a copy without the permission header, and keeps it for
+  // as long as the file doesn't change: the oldest pictures are the ones that
+  // couldn't be dated. It ignores the query, so spell the path differently (first
+  // letter of the file name as %XX) to get a copy of our own, with the header.
+  const readableUrl = (url, host) => (host !== COTRIP_HOST ? url
+    : url.replace(/\/(\w)([^/?]*(?:\?.*)?)$/, (_, c, rest) => `/%${c.charCodeAt(0).toString(16).toUpperCase()}${rest}`));
+
+  // Caltrans cards ("Temporarily Unavailable", "Down for Construction") are the
+  // size of its real images: a white sheet with navy text above the time bar.
+  // Snow can be as white, but has no navy.
+  const isCaltransCard = (img) => {
+    const w = 320;
+    const h = 238;
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, w, 260);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    let white = 0;
+    let navy = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
+      if (r > 240 && g > 240 && b > 240) white += 1;
+      else if (b > 90 && r < 90 && g < 90 && b - r > 50) navy += 1;
     }
-    const next = new Image();
-    next.referrerPolicy = "no-referrer";
-    next.onload = () => {
-      h.img.src = url;
-      h.card.classList.remove("stale");
-    };
-    next.onerror = () => h.card.classList.add("stale");
-    next.src = url;
+    return white / (w * h) > 0.85 && navy / (w * h) > 0.03;
+  };
+
+  const isCard = (img, host) => {
+    if (CARD_SIZES[host]?.includes(`${img.naturalWidth}x${img.naturalHeight}`)) return true;
+    try {
+      return host === CALTRANS_HOST && img.src.startsWith("blob:") && isCaltransCard(img);
+    } catch {
+      return false; // can't tell: show the picture
+    }
+  };
+
+  const preload = (src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    const timer = setTimeout(() => reject(new Error("no answer")), IMAGE_TIMEOUT_MS);
+    img.referrerPolicy = "no-referrer";
+    img.onload = () => { clearTimeout(timer); resolve(img); };
+    img.onerror = () => { clearTimeout(timer); reject(new Error("not an image")); };
+    img.src = src;
+  });
+
+  // Resolves to { src, at, down }: at is when the file was written (ms), or null
+  // when the host doesn't say. Rejects if there is no picture.
+  const getPicture = async (url) => {
+    const host = new URL(url, location.href).host;
+    let response = null;
+    if (READABLE.has(host)) {
+      try {
+        response = await fetch(readableUrl(url, host), {
+          referrerPolicy: "no-referrer",
+          signal: AbortSignal.timeout ? AbortSignal.timeout(IMAGE_TIMEOUT_MS) : undefined
+        });
+      } catch {
+        // No permission header, or no network: try a plain image.
+      }
+    }
+    if (!response) return { src: url, at: null, down: isCard(await preload(url), host) };
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const at = Date.parse(response.headers.get("Last-Modified") || "") || null;
+    const src = URL.createObjectURL(await response.blob());
+    try {
+      return { src, at, down: isCard(await preload(src), host) };
+    } catch (err) {
+      URL.revokeObjectURL(src);
+      throw err;
+    }
+  };
+
+  const dropPicture = (h) => {
+    if (h.src?.startsWith("blob:")) URL.revokeObjectURL(h.src);
+    h.src = "";
+  };
+
+  const ageText = (ms) => {
+    const min = Math.floor(ms / 60000);
+    if (min < 120) return `${min} min`;
+    return min < 48 * 60 ? `${Math.floor(min / 60)} hours` : `${Math.floor(min / 1440)} days`;
+  };
+
+  // "Image", never "verified live": a frozen camera can keep writing new files.
+  const renderCamera = (h) => {
+    const age = h.src && h.at ? Date.now() - h.at : 0;
+    const aged = age > AGED_MS;
+    h.card.classList.toggle("down", h.down);
+    h.card.classList.toggle("noPicture", h.failed && !h.src);
+    h.card.classList.toggle("stale", h.failed && !h.down);
+    h.card.classList.toggle("old", age > OLD_MS);
+    h.meta.classList.toggle("warn", aged && !h.down);
+    setMeta(h, h.down ? "Camera down"
+      : [aged ? `Image ${ageText(age)} old` : "", h.failed ? (h.src ? "New image not loading" : "Image not loading") : ""]
+        .filter(Boolean).join(" \u00B7 "));
+  };
+
+  // The new picture is swapped in only when it has loaded, so cards don't flash or jump.
+  const loadCamera = async (h) => {
+    if (h.busy || !h.near || h.tried === h.url) return;
+    const url = h.url;
+    h.busy = true;
+    h.tried = url;
+    try {
+      const pic = await getPicture(url);
+      dropPicture(h);
+      Object.assign(h, { src: pic.src, at: pic.at, down: pic.down, failed: false });
+      if (h.down) {
+        h.img.removeAttribute("src");
+        dropPicture(h);
+      } else {
+        h.img.src = h.src;
+      }
+      if (h.gone) dropPicture(h);
+    } catch {
+      h.failed = true; // keep what is on the card
+    }
+    h.busy = false;
+    h.checked = true;
+    renderCamera(h);
+    renderCamCount();
+    loadCamera(h); // a refresh may have come due meanwhile
+  };
+
+  const byCard = new WeakMap(); // card element -> handle
+  const watcher = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => entries.forEach((e) => {
+      const h = byCard.get(e.target);
+      h.near = e.isIntersecting;
+      loadCamera(h);
+    }), { rootMargin: `${NEAR_PX}px 0px` })
+    : null;
+
+  // "11 traffic cameras (5 down now)". Cameras far from the screen are not
+  // checked yet, so until all are, the number down is a minimum.
+  const renderCamCount = () => {
+    const cams = [...cards.values()].filter((h) => h.kind === "camera");
+    const down = cams.filter((h) => h.down).length;
+    setCount(els.camCount, cams.length, "traffic camera");
+    if (els.camCount && down) {
+      els.camCount.append(` (${cams.every((h) => h.checked) ? "" : "at least "}${down} down now)`);
+    }
   };
 
   const updateCamera = (h, item, token) => {
-    const url = withCacheBuster(item.image, token);
+    h.url = withCacheBuster(item.image, token);
     h.title.textContent = item.title;
     h.img.alt = `${item.title}, ${SEG.route} traffic camera`;
-    h.link.href = url;
+    h.link.href = h.url;
     h.link.setAttribute("aria-label", `Open full image: ${item.title}`);
     dirBadge(h.badge, item);
-    setImage(h, url);
+    renderCamera(h); // the age moves on even if no new image loads
+    loadCamera(h);
   };
 
   const createSign = () => {
@@ -802,6 +979,7 @@
     let img = h.msg.querySelector("img");
     if (!img) {
       img = el("img");
+      img.loading = "lazy";
       img.decoding = "async";
       img.referrerPolicy = "no-referrer";
       img.addEventListener("error", () => h.card.classList.add("stale"));
@@ -862,7 +1040,15 @@
       dom.row.classList.toggle("empty", !row.left.length && !row.right.length);
     });
     for (const id of cards.keys()) {
-      if (!seen.has(id)) cards.delete(id);
+      if (seen.has(id)) continue;
+      const h = cards.get(id);
+      if (h.kind === "camera") {
+        watcher?.unobserve(h.card);
+        h.near = false;
+        h.gone = true;
+        dropPicture(h);
+      }
+      cards.delete(id);
     }
   };
 
@@ -891,13 +1077,13 @@
       const chains = results.flatMap((r) => r.chains);
       const errors = results.flatMap((r) => r.errors);
 
-      setCount(els.camCount, cams.length, "live traffic camera");
       setCount(els.cmsCount, signs.length, "message sign");
       renderChainTile(chains, errors);
       renderUpdated(errors, cams.length + signs.length + chains.length > 0);
       renderErrors(errors);
 
       render(buildRows(cams, signs, chains), Date.now());
+      renderCamCount();
     } finally {
       loading = false;
       lastLoad = Date.now();
