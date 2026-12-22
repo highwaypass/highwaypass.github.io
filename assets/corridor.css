@@ -121,17 +121,6 @@
 .cc.r3 { background: #c8102e; border-color: #ff9aa8; }
 .cc.truck { background: #1e293b; border-color: #94a3b8; }
 
-/* Hero chain chip. */
-.chip.chain {
-  border-color: currentColor;
-  background: transparent;
-}
-
-.chip.chain.none { color: var(--cc-none); }
-.chip.chain.r1 { color: var(--cc-r1); }
-.chip.chain.r2 { color: var(--cc-r2); }
-.chip.chain.r3 { color: var(--cc-r3); }
-
 /* ---------------------------------------------------------------- cards */
 
 .item {
@@ -280,24 +269,224 @@
   min-height: 1.05em;
 }
 
-/* ---------------------------------------------------------------- hero text */
+/* ---------------------------------------------------------------- header */
 
-.heroText {
+/* Design: PASS_PAGE_UPDATE.md. A row (breadcrumb, update time) above one card:
+   route shield, name and description at the left; elevation sign and chain tile
+   at the right, the same height. */
+:root {
+  --sign-green: #00633a;
+  --sign-slate: #454d58;
+  --sign-ring: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sign-ring: #8c9a92;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.passTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 8px;
+}
+
+.passCrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.passCrumbs a {
+  text-decoration: none;
+}
+
+.passCrumbs a:hover {
+  text-decoration: underline;
+}
+
+.updated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.updated i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.passCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  background: linear-gradient(120deg, var(--surface-strong), var(--surface-soft));
+  backdrop-filter: blur(3px);
+}
+
+.passId {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 14px;
   min-width: 0;
 }
 
-.h1Route {
-  font-family: var(--font-mono);
-  font-size: 0.72em;
-  font-weight: 500;
-  color: var(--ink-soft);
+/* The shield's viewBox sets the width: 3-digit US and California signs are wider. */
+.shield {
+  width: auto;
+  height: 62px;
+  flex: none;
 }
 
-.hero .subtitle {
-  margin: 3px 0 0;
+.passText {
+  flex: 1;
+  min-width: 0;
+}
+
+.passText h1 {
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  overflow: visible;
+}
+
+.passDesc {
+  max-width: 46rem;
+  margin: 2px 0 0;
   color: var(--ink-soft);
   font-size: 0.84rem;
-  line-height: 1.35;
+  line-height: 1.4;
+}
+
+.passStatus {
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* Elevation sign: guide-sign green; slate while a chain tile shows a restriction.
+   The height is plain digits and "ft", as on a summit sign. */
+.elevSign {
+  --sign: var(--sign-green);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 68px;
+  padding: 4px 19px;
+  border: 3px solid var(--sign);
+  border-radius: 12px;
+  background: var(--sign);
+  box-shadow: inset 0 0 0 3px var(--sign-ring);
+  color: #fff;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.elevSign.slate {
+  --sign: var(--sign-slate);
+}
+
+.elevSign small {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.elevSign b {
+  font-size: 1.65rem;
+  white-space: nowrap;
+}
+
+/* Chain tile: tire icon, title, detail. Hidden until a status is known. */
+.chainTile {
+  --tc: var(--cc-none);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 8px;
+  border: 2px solid var(--tc);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tc) 13%, transparent);
+}
+
+.chainTile.r1 { --tc: var(--cc-r1); }
+.chainTile.r2 { --tc: var(--cc-r2); }
+.chainTile.r3 { --tc: var(--cc-r3); }
+
+.chainTile .tire {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  color: var(--ink);
+}
+
+.tire .ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 9;
+  opacity: 0.85;
+}
+
+.tire .link {
+  stroke: var(--tc);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.tire .mark {
+  fill: none;
+  stroke: var(--tc);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tire .level {
+  fill: var(--tc);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.chainTile b {
+  display: block;
+  color: var(--tc);
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.chainTile span {
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
 }
 
 /* ---------------------------------------------------------------- about the pass */
@@ -360,15 +549,170 @@
   color: var(--ink-soft);
 }
 
+/* Summit forecast: NWS hourly strip, filled in by corridor.js. */
+.wx {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  background: var(--surface-strong);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.wx b {
+  color: var(--ink);
+}
+
+.wxTitle {
+  margin: 0 0 6px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.wxSrc {
+  margin: 6px 0 0;
+  font-size: 0.66rem;
+}
+
+.wxWarn {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--warn-border);
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+
+.wxWarn a {
+  color: inherit;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.wxStrip {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.wxNow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-right: 14px;
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.wxNow .big {
+  font: 700 2rem var(--font-sans);
+  color: var(--ink);
+}
+
+.wxHours {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+}
+
+.wxH {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 3px 0;
+  border-radius: 8px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.wxH.snow {
+  background: var(--wx-snow);
+}
+
+.wxH .t {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.wxH .i {
+  display: flex;
+  justify-content: center;
+  color: var(--ink);
+}
+
+.wxH .sky {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 820px) {
+  .wxStrip {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .wxNow {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .wxH:nth-child(n + 7) {
+    display: none;
+  }
+}
+
 /* ---------------------------------------------------------------- mobile */
 
 @media (max-width: 820px) {
-  .heroTitle {
-    flex-wrap: wrap;
+  .passCard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
   }
 
-  .heroText {
-    flex-basis: 100%;
+  .shield {
+    height: 50px;
+  }
+
+  .passText h1 {
+    font-size: 1.45rem;
+  }
+
+  .passStatus .elevSign {
+    padding: 4px 13px;
+  }
+
+  .elevSign b {
+    font-size: 1.3rem;
+  }
+
+  .passStatus .chainTile {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    padding: 4px 8px 4px 6px;
+  }
+
+  .chainTile .tire {
+    width: 40px;
+    height: 40px;
+  }
+
+  .chainTile b {
+    font-size: 0.92rem;
+    white-space: normal;
+  }
+
+  .chainTile span {
+    font-size: 0.6rem;
   }
 
   .colsHeader {

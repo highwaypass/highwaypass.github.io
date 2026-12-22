@@ -26,8 +26,8 @@ Not covered by this license
 
 Camera images, message-sign text and images, chain-control and traction-law
 status, and camera names and locations come from state departments of
-transportation (Caltrans, CDOT, NMDOT, ODOT, WSDOT, UDOT, NDOT, ITD, MDT and
-WYDOT). They belong to those agencies, are subject to their terms of use, and
+transportation (Caltrans, CDOT, NMDOT, ODOT, WSDOT, UDOT, NDOT, ITD, MDT,
+WYDOT and ADOT). They belong to those agencies, are subject to their terms of use, and
 are not covered by the license above.
 
 ------------------------------------------------------------------------------

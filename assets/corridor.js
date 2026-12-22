@@ -24,7 +24,8 @@
     error: $("error"),
     camCount: $("camCount"),
     cmsCount: $("cmsCount"),
-    chainChip: $("chainChip"),
+    chainTile: $("chainTile"),
+    elevSign: $("elevSign"),
     lastUpdated: $("lastUpdated")
   };
 
@@ -527,33 +528,84 @@
   // Sources may cover only part of the pass (e.g. Siskiyou: Caltrans = CA side).
   const CHAIN_SCOPE = SEG.sources.filter((s) => s.chains && s.chainsScope).map((s) => s.chainsScope).join(", ");
 
-  const renderChainChip = (chains, hasChainSource) => {
-    const chip = els.chainChip;
-    if (!chip) return;
-    if (!hasChainSource) {
-      chip.classList.add("hidden");
+  const SVG = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs, className) => {
+    const node = document.createElementNS(SVG, tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    if (className) node.setAttribute("class", className);
+    return node;
+  };
+
+  // A tire; wrapped in chains, with the level in the middle, while a restriction
+  // is posted, or with a check mark when there is none. All shapes are static.
+  const tireIcon = (restricted, mark) => {
+    const svg = svgEl("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" }, "tire");
+    svg.append(svgEl("circle", { cx: 32, cy: 32, r: 22 }, "ring"));
+    if (!restricted) {
+      svg.append(svgEl("path", { d: "M22 33l7 7 14-15" }, "mark"));
+      return svg;
+    }
+    for (let angle = 0; angle < 360; angle += 45) {
+      svg.append(svgEl("path", { d: "M24 6 40 14M40 6 24 14", transform: `rotate(${angle} 32 32)` }, "link"));
+    }
+    if (mark) {
+      const text = svgEl("text", { x: 32, y: 38, "text-anchor": "middle" }, "level");
+      text.textContent = mark;
+      svg.append(text);
+    }
+    return svg;
+  };
+
+  // The tile under the pass name: the worst passenger level on the pass, trucks
+  // and directions in the detail line. No tile when no status was reported
+  // (no chain source, or the feed returned nothing or failed).
+  const renderChainTile = (chains, hasChainSource) => {
+    const tile = els.chainTile;
+    if (!tile) return;
+    if (!hasChainSource || !chains.length) {
+      tile.classList.add("hidden");
+      els.elevSign?.classList.remove("slate");
       return;
     }
     const all = summarize(chains);
     const bySide = SIDES.map((s) => summarize(chains.filter((p) => p.side === s || p.side === "both")));
-    let text;
-    if (!chains.length) {
-      text = "Chain status n/a";
-    } else if (all.level === 0) {
-      text = all.truck?.showAlone ? `Trucks: ${all.truck.label.toLowerCase()}` : "No chain controls";
-    } else if (bySide[0].level !== bySide[1].level) {
-      const caltransStyle = chains.every((p) => p.truck || /^R-\d$/.test(p.short));
-      const none = caltransStyle ? "R-0" : "clear";
-      text = (caltransStyle ? "Chains " : "") +
-        SIDES.map((s, i) => `${SEG.sides[s].abbr} ${bySide[i].level ? bySide[i].passenger.short : none}`).join(" / ");
+    const trucksOnly = all.level === 0 && Boolean(all.truck?.showAlone);
+    const restricted = all.level > 0 || trucksOnly;
+    const caltransStyle = chains.every((p) => p.truck || /^R-\d$/.test(p.short));
+    const detail = [];
+    let title;
+    if (!restricted) {
+      title = "No chain controls";
+      if (!CHAIN_SCOPE) detail.push("Both directions");
+    } else if (trucksOnly) {
+      title = all.truck.label;
+      detail.push("Trucks only");
     } else {
-      text = all.passenger.chip || all.passenger.label;
+      title = caltransStyle ? "Chains required" : all.passenger.label;
+      if (bySide[0].level !== bySide[1].level) {
+        detail.push(SIDES.map((s, i) => `${SEG.sides[s].abbr} ${bySide[i].level ? bySide[i].passenger.short : caltransStyle ? "R-0" : "clear"}`).join(" · "));
+      } else if (caltransStyle) {
+        detail.push(all.passenger.short);
+      }
+      if (all.truck && all.level > 0) detail.push(`Trucks ${all.truck.short}`);
+      const since = (all.level ? all.passenger : all.truck).since;
+      if (since) detail.push(`since ${since}`);
     }
-    if (all.truck && all.level > 0) text += ` · Trucks ${all.truck.short}`;
-    chip.textContent = CHAIN_SCOPE ? `${CHAIN_SCOPE}: ${text}` : text;
-    chip.title = all.level ? ccTitle(all.passenger) : all.truck?.showAlone ? ccTitle(all.truck) : "";
-    const level = all.level || (all.truck?.showAlone ? 1 : 0);
-    chip.className = `chip chain ${chains.length ? (level ? `r${level}` : "none") : ""}`;
+    if (CHAIN_SCOPE) detail.unshift(CHAIN_SCOPE);
+    const level = all.level || (trucksOnly ? 1 : 0);
+    const mark = caltransStyle && all.level ? `R${all.level}` : "";
+
+    const text = el("div");
+    text.append(el("b", "", title), el("span", "", detail.join(" · ")));
+    tile.replaceChildren(tireIcon(restricted, mark), text);
+    tile.className = `chainTile ${level ? `r${level}` : "none"}`;
+    tile.title = all.level ? ccTitle(all.passenger) : trucksOnly ? ccTitle(all.truck) : "";
+    els.elevSign?.classList.toggle("slate", restricted);
+  };
+
+  // "14 live traffic cameras"; the generic wording stays if nothing loaded.
+  const setCount = (node, n, noun) => {
+    if (node) node.textContent = n ? `${n} ${noun}${n === 1 ? "" : "s"}` : node.dataset.generic;
   };
 
   // ------------------------------------------------------------ DOM
@@ -752,13 +804,9 @@
       const chains = results.flatMap((r) => r.chains);
       const errors = results.flatMap((r) => r.errors);
 
-      els.camCount.textContent = `${cams.length} cams`;
-      els.cmsCount.textContent = `${signs.length} signs`;
-      // Pages whose sources can't carry signs (camera snapshots only) hide the chip.
-      els.cmsCount.classList.toggle("hidden", !SEG.sources.some((s) => s.type !== "static" && s.cms !== false));
-      // Pages whose sources carry no cameras (cctv: false everywhere) hide the camera chip.
-      els.camCount.classList.toggle("hidden", !SEG.sources.some((s) => s.type === "static" || s.cctv !== false));
-      renderChainChip(chains, SEG.sources.some((s) => s.chains));
+      setCount(els.camCount, cams.length, "live traffic camera");
+      setCount(els.cmsCount, signs.length, "message sign");
+      renderChainTile(chains, SEG.sources.some((s) => s.chains));
       els.lastUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
 
       render(buildRows(cams, signs, chains), Date.now());
@@ -782,5 +830,203 @@
     }
   });
 
+  // ------------------------------------------------------- summit forecast
+  //
+  // National Weather Service hourly forecast and warnings for the forecast
+  // point in passes/<slug>.json ("summit", "nws"). It is independent of the
+  // camera/sign/chain load above: if it fails, the section stays hidden and
+  // nothing else changes.
+
+  const WX = {
+    box: $("summitWx"),
+    refreshMs: 15 * 60 * 1000,
+    hours: 12,
+    // Warnings that matter on the road; advisories and watches are left out.
+    events: ["Winter Storm Warning", "Blizzard Warning", "Ice Storm Warning", "High Wind Warning"],
+    timer: 0,
+    last: 0,
+    data: null
+  };
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  const skyIcon = (name) => {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("class", "sky");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(SVG_NS, "use");
+    use.setAttribute("href", `#sky-${name}`);
+    svg.appendChild(use);
+    return svg;
+  };
+
+  const skyName = (text, day) => {
+    const t = String(text || "").toLowerCase();
+    if (/thunder/.test(t)) return "thunder";
+    if (/snow|flurr|blizzard/.test(t)) return "snow";
+    if (/sleet|freezing|wintry|ice pellets/.test(t)) return "sleet";
+    if (/rain|shower|drizzle/.test(t)) return "rain";
+    if (/fog|haze|smoke|mist/.test(t)) return "fog";
+    if (/windy|breezy|blustery/.test(t) && !/cloud|sun|clear/.test(t)) return "wind";
+    if (/mostly cloudy|overcast|^cloudy/.test(t)) return "cloudy";
+    if (/partly|mostly sunny|mostly clear|a few clouds/.test(t)) return day ? "partly-day" : "partly-night";
+    return day ? "clear-day" : "clear-night";
+  };
+
+  // The NWS gives times in the forecast point's own zone ("2026-12-21T07:00:00-08:00").
+  // Read the clock from the text, so the page shows summit time whatever the viewer's zone.
+  const localParts = (iso) => {
+    const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(iso || "");
+    return m ? { date: m[1], hour: +m[2], minute: +m[3] } : null;
+  };
+  const clock12 = (parts, short) => {
+    const h = parts.hour % 12 || 12;
+    const ap = parts.hour < 12 ? "a" : "p";
+    if (short) return `${h}${ap}`;
+    return `${h}${parts.minute ? `:${String(parts.minute).padStart(2, "0")}` : ""} ${ap === "a" ? "AM" : "PM"}`;
+  };
+  const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const untilText = (iso, todayDate) => {
+    const p = localParts(iso);
+    if (!p) return "";
+    const day = p.date === todayDate ? "" : `${DAYS[new Date(`${p.date}T12:00:00Z`).getUTCDay()]} `;
+    return ` until ${day}${clock12(p)}`;
+  };
+
+  // Hours from the current one on. Values the feed leaves out stay null and are not drawn.
+  const readHours = (periods) => {
+    const now = Date.now();
+    return (periods || [])
+      .filter((p) => Date.parse(p.endTime) > now)
+      .slice(0, WX.hours)
+      .map((p) => {
+        const parts = localParts(p.startTime);
+        if (!parts || !Number.isFinite(p.temperature)) return null;
+        const pop = p.probabilityOfPrecipitation?.value;
+        return {
+          parts,
+          temp: Math.round(p.temperature),
+          pop: Number.isFinite(pop) ? Math.round(pop) : null,
+          text: p.shortForecast || "",
+          sky: skyName(p.shortForecast, p.isDaytime !== false),
+          snow: /snow|flurr|blizzard/i.test(p.shortForecast || ""),
+          wind: [p.windDirection, p.windSpeed].filter(Boolean).join(" ")
+        };
+      })
+      .filter(Boolean);
+  };
+
+  const readWarning = (features, todayDate) => {
+    const hits = (features || [])
+      .map((f) => f.properties || {})
+      .filter((a) => WX.events.includes(a.event) && (a.status || "Actual") === "Actual");
+    if (!hits.length) return null;
+    // Longest-running first: that is the one still ahead the longest.
+    hits.sort((a, b) => Date.parse(b.ends || b.expires || 0) - Date.parse(a.ends || a.expires || 0));
+    const a = hits[0];
+    return { text: `${a.event}${untilText(a.ends || a.expires, todayDate)}` };
+  };
+
+  const nwsJson = async (url) => {
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  };
+
+  const renderWeather = ({ hours, warning }) => {
+    const { lat, lon } = WX.box.dataset;
+    const link = `https://forecast.weather.gov/MapClick.php?lat=${lat}&lon=${lon}`;
+    const nowH = hours[0];
+    const shown = [];
+
+    if (warning) {
+      const bar = el("div", "wxWarn");
+      bar.setAttribute("role", "status");
+      bar.appendChild(el("span", "", `\u26A0 ${warning.text}`));
+      const more = el("a", "", "Details \u2197");
+      more.href = link;
+      more.rel = "noopener";
+      bar.appendChild(more);
+      shown.push(bar);
+    }
+
+    shown.push(el("p", "wxTitle", "Summit forecast"));
+
+    const strip = el("div", "wxStrip");
+    const now = el("div", "wxNow");
+    now.appendChild(el("span", "big", `${nowH.temp}\u00B0`));
+    const text = el("span", "wxText");
+    if (nowH.text) text.appendChild(el("b", "", nowH.text));
+    if (nowH.wind) {
+      if (nowH.text) text.appendChild(document.createElement("br"));
+      text.appendChild(document.createTextNode(`Wind ${nowH.wind}`));
+    }
+    now.appendChild(text);
+    strip.appendChild(now);
+
+    const list = el("div", "wxHours");
+    for (const h of hours) {
+      const cell = el("div", `wxH${h.snow ? " snow" : ""}`);
+      cell.title = h.text;
+      cell.appendChild(el("div", "", clock12(h.parts, true)));
+      const icon = el("div", "i");
+      icon.appendChild(skyIcon(h.sky));
+      cell.appendChild(icon);
+      cell.appendChild(el("div", "t", `${h.temp}\u00B0`));
+      if (h.pop !== null) cell.appendChild(el("div", "", `${h.pop}%`));
+      list.appendChild(cell);
+    }
+    strip.appendChild(list);
+    shown.push(strip);
+
+    const src = el("p", "wxSrc", "National Weather Service forecast \u00B7 % is chance of precipitation \u00B7 ");
+    const full = el("a", "", "Full forecast \u2197");
+    full.href = link;
+    full.rel = "noopener";
+    src.appendChild(full);
+    shown.push(src);
+
+    WX.box.replaceChildren(...shown);
+    WX.box.classList.remove("hidden");
+  };
+
+  async function loadWeather() {
+    if (!WX.box) return;
+    WX.last = Date.now();
+    clearTimeout(WX.timer);
+    const { lat, lon, wfo, x, y } = WX.box.dataset;
+    const point = `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
+    try {
+      const [fc, al] = await Promise.allSettled([
+        nwsJson(`https://api.weather.gov/gridpoints/${wfo}/${x},${y}/forecast/hourly`),
+        nwsJson(`https://api.weather.gov/alerts/active?point=${point}`)
+      ]);
+      if (fc.status === "fulfilled") {
+        const hours = readHours(fc.value?.properties?.periods);
+        const todayDate = hours[0]?.parts.date;
+        // A failed alerts request shows the strip without a banner.
+        const warning = al.status === "fulfilled" ? readWarning(al.value?.features, todayDate) : null;
+        WX.data = hours.length ? { hours, warning } : null;
+      }
+      // On a failed refresh the last good forecast stays up; with none, the section stays hidden.
+      if (WX.data) renderWeather(WX.data);
+    } catch {
+      /* never let weather affect the rest of the page */
+    } finally {
+      if (document.visibilityState === "visible") WX.timer = setTimeout(loadWeather, WX.refreshMs);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") clearTimeout(WX.timer);
+    else if (Date.now() - WX.last > WX.refreshMs) loadWeather();
+    else {
+      clearTimeout(WX.timer);
+      WX.timer = setTimeout(loadWeather, WX.refreshMs - (Date.now() - WX.last));
+    }
+  });
+
+  loadWeather();
   load();
 })();

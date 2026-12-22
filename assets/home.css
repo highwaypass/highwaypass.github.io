@@ -41,6 +41,25 @@
   font-size: 0.72rem;
 }
 
+/* The key under the desktop map. */
+.homeKey {
+  margin: 0 14px;
+  padding: 10px 0 12px;
+  border-top: 1px solid #c7cac4;
+}
+
+.homeKey h2 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+}
+
+.homeKey .mapLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
+}
+
 /* Passes and exit arrows are links. */
 .schematic a {
   cursor: pointer;
@@ -55,6 +74,7 @@
 .homeMap text.town,
 .homeMap .shield,
 .homeMap .hwyTag,
+.homeMap .states,
 .homeMap .legend {
   pointer-events: none;
 }
@@ -105,14 +125,39 @@
   stroke-width: 4;
 }
 
-/* All / Frequent: passes that are not frequent fade on the map. */
-[data-filter="frequent"] .schematic .pass:not(.frequent) {
+/* "Show:" chips switched off. Passes that are not frequent only fade. */
+[data-hide-quiet] .schematic .pass:not(.frequent) {
   opacity: 0.18;
+}
+
+[data-hide-highways] .schematic .pass.offInterstate {
+  opacity: 0.18;
+}
+
+[data-hide-highways] .schematic .road.hwy {
+  opacity: 0.25;
+}
+
+/* Faded passes keep their names, as with the frequency chip; road tags and the
+   towns off the Interstates go. */
+[data-hide-highways] .schematic :is(.hwyTag, .town.offInterstate),
+[data-hide-borders] .schematic .stateBorders {
+  display: none;
 }
 
 .filterChips {
   display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 6px;
+}
+
+.filterLabel {
+  font: 600 0.8rem var(--font-sans);
+}
+
+.mapFrame .filterLabel {
+  color: #121417;
 }
 
 .filterChips[hidden] {
@@ -133,6 +178,25 @@
   color: #121417;
   background: #fff;
   border-color: #c7cac4;
+}
+
+/* The check mark says "shown". Off, its room is split between both sides, so
+   the label is centred and the chip keeps its width. */
+.filterChip::before,
+.filterChip::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+}
+
+.filterChip[aria-pressed="true"]::before {
+  content: "✓";
+  width: 1.1em;
+  text-align: left;
+}
+
+.filterChip[aria-pressed="true"]::after {
+  width: 0;
 }
 
 .filterChip[aria-pressed="true"],
@@ -343,6 +407,14 @@
 
 .key.interstate { height: 6px; background: #0032a0; }
 .key.hwy { height: 4px; background: #9ba1a8; }
+.mapLegend .key.town {
+  width: 11px;
+  height: 11px;
+  border: 2px solid #121417;
+  border-radius: 50%;
+  background: #fff;
+  box-sizing: border-box;
+}
 .key.exit {
   width: 18px;
   height: 18px;
@@ -359,7 +431,7 @@
   font-size: 1.15rem;
 }
 
-[data-filter="frequent"] .passList li.pass:not(.frequent) {
+[data-hide-quiet] .passList li.pass:not(.frequent) {
   display: none;
 }
 

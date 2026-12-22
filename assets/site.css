@@ -85,6 +85,7 @@
   --accent-bg: #006b3f14;
   --accent-border: #006b3f33;
   --accent-2: #f08a00;
+  --wx-snow: #2f7fd01f;
   --warn-bg: #fff3e3;
   --warn-ink: #8a3b00;
   --warn-border: #f08a0066;
@@ -107,7 +108,6 @@
   /* Chain-control frequency: the same colors as FREQ in tools/schematic.py (map peaks). */
   --freq-frequent: #c8102e;
   --freq-occasional: #f08a00;
-  --freq-rare: #ffd200;
 
   --font-sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", Menlo, monospace;
@@ -135,6 +135,7 @@
     --accent: #3ccf8e;
     --accent-bg: #3ccf8e14;
     --accent-border: #3ccf8e40;
+    --wx-snow: #4a9af033;
     --warn-bg: #3a240a;
     --warn-ink: #ffc27a;
     --warn-border: #f08a0088;
