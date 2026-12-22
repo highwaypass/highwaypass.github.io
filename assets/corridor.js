@@ -22,6 +22,7 @@
   const els = {
     rows: $("corridorRows"),
     error: $("error"),
+    updated: $("lastUpdated").parentElement,
     camCount: $("camCount"),
     cmsCount: $("cmsCount"),
     chainTile: $("chainTile"),
@@ -36,6 +37,13 @@
     if (className) node.className = className;
     if (text !== undefined) node.textContent = text;
     return node;
+  };
+
+  const outLink = (text, url) => {
+    const a = el("a", "", `${text} \u2197`);
+    a.href = url;
+    a.rel = "noopener";
+    return a;
   };
 
   const inBox = (lat, lon) => {
@@ -92,25 +100,40 @@
 
   // ------------------------------------------------------------ adapters
   // Each adapter resolves to { cams, signs, chains, errors }. It never throws.
+  // An error is { kind: "cams"|"signs"|"chains", label, detail, since }: since is
+  // the load time (ms) of the previous data still shown, or null when there is none.
 
-  const fetchJson = async (url) => {
-    const response = await fetch(url, { cache: "no-store" });
+  // A feed that hangs counts as failed, so the page can say so.
+  const FEED_TIMEOUT_MS = 30 * 1000;
+  const timeout = () => (AbortSignal.timeout ? AbortSignal.timeout(FEED_TIMEOUT_MS) : undefined);
+
+  const getJson = async (url, options) => {
+    const response = await fetch(url, { ...options, signal: timeout() });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   };
+  const fetchJson = (url) => getJson(url, { cache: "no-store" });
+
+  // The record list of a feed. A reply without one is a broken feed, not an
+  // empty one: reading it as "nothing posted" would show a false all-clear.
+  const listOf = (list) => {
+    if (!Array.isArray(list)) throw new Error("unexpected data");
+    return list;
+  };
 
   // Last good result per feed URL, so a failed refresh keeps showing old data.
-  const lastGood = new Map();
+  const lastGood = new Map(); // url -> { items, at }
 
-  const loadFeed = async (url, label, normalize, errors) => {
+  const loadFeed = async (url, kind, label, normalize, errors) => {
     try {
       const items = normalize(await fetchJson(url));
-      lastGood.set(url, items);
+      lastGood.set(url, { items, at: Date.now() });
       return items;
     } catch (err) {
       const cached = lastGood.get(url);
-      errors.push(`${label}: ${err.message || "network error"}${cached ? " (showing previous data)" : ""}`);
-      return cached || [];
+      const detail = err.name === "TimeoutError" ? "no answer" : err.message || "network error";
+      errors.push({ kind, label, detail, since: cached ? cached.at : null });
+      return cached ? cached.items : [];
     }
   };
 
@@ -127,7 +150,7 @@
       return loc.route === route && inBox(lat, lon) ? { loc, lat, lon } : null;
     };
 
-    const cctv = (d) => (payload) => (payload?.data || [])
+    const cctv = (d) => (payload) => listOf(payload?.data)
       .map((row) => row?.cctv)
       .filter((cam) => cam && !isOutOfService(cam))
       .map((cam) => {
@@ -146,7 +169,7 @@
       })
       .filter(Boolean);
 
-    const cms = (d) => (payload) => (payload?.data || [])
+    const cms = (d) => (payload) => listOf(payload?.data)
       .map((row) => row?.cms)
       .filter((sign) => sign && !isOutOfService(sign))
       .map((sign) => {
@@ -174,7 +197,7 @@
       })
       .filter(Boolean);
 
-    const cc = (payload) => (payload?.data || [])
+    const cc = (payload) => listOf(payload?.data)
       .map((row) => row?.cc)
       .filter((point) => point && !isOutOfService(point))
       .map((point) => {
@@ -195,9 +218,9 @@
 
     const jobs = [];
     for (const d of src.districts) {
-      if (src.cctv !== false) jobs.push(loadFeed(caltransUrl(d, "cctv"), `Caltrans D${d} cameras`, cctv(d), errors).then((v) => ["cams", v]));
-      if (src.cms !== false) jobs.push(loadFeed(caltransUrl(d, "cms"), `Caltrans D${d} signs`, cms(d), errors).then((v) => ["signs", v]));
-      if (src.chains) jobs.push(loadFeed(caltransUrl(d, "cc"), `Caltrans D${d} chain controls`, cc, errors).then((v) => ["chains", v]));
+      if (src.cctv !== false) jobs.push(loadFeed(caltransUrl(d, "cctv"), "cams", `Caltrans D${d} cameras`, cctv(d), errors).then((v) => ["cams", v]));
+      if (src.cms !== false) jobs.push(loadFeed(caltransUrl(d, "cms"), "signs", `Caltrans D${d} signs`, cms(d), errors).then((v) => ["signs", v]));
+      if (src.chains) jobs.push(loadFeed(caltransUrl(d, "cc"), "chains", `Caltrans D${d} chain controls`, cc, errors).then((v) => ["chains", v]));
     }
     const out = { cams: [], signs: [], chains: [], errors };
     for (const [key, items] of await Promise.all(jobs)) out[key].push(...items);
@@ -210,7 +233,7 @@
   // ~75-byte request per layer instead of re-downloading the GeoJSON.
   const cotripCache = new Map(); // map-features URL -> { hash, items }
 
-  const loadHashed = async (base, layer, query, label, normalize, errors) => {
+  const loadHashed = async (base, layer, query, kind, label, normalize, errors) => {
     const qs = query ? `?${query}` : "";
     const url = `${base}/${layer}/map-features${qs}`;
     let hash = null;
@@ -220,9 +243,12 @@
       // No hash: fall through to a full load.
     }
     const cached = cotripCache.get(url);
-    if (hash && cached && cached.hash === hash) return cached.items;
+    if (hash && cached && cached.hash === hash) {
+      lastGood.set(url, { items: cached.items, at: Date.now() }); // unchanged, so still current
+      return cached.items;
+    }
     const before = errors.length;
-    const items = await loadFeed(url, label, normalize, errors);
+    const items = await loadFeed(url, kind, label, normalize, errors);
     if (errors.length === before) cotripCache.set(url, { hash, items });
     return items;
   };
@@ -266,7 +292,7 @@
     const [, rPrefix = "", rNum = route] = /^([A-Za-z]+)[\s-]*(.*)$/.exec(route) || [];
     const routeStart = new RegExp(`^${escapeRe(rPrefix)}[\\s-]?${escapeRe(rNum)}\\b`, "i");
 
-    const cameras = (payload) => (payload?.features || []).flatMap((f) => {
+    const cameras = (payload) => listOf(payload?.features).flatMap((f) => {
       const at = onRoute(f);
       if (!at || at.p.public === false) return [];
       const views = (at.p.views || []).filter((v) => !v.broken);
@@ -287,7 +313,7 @@
 
     // Sign faces come as rendered GIFs (pages[].lines[] holds the image URL).
     // Text lines are handled too, in case the feed ever sends them.
-    const signs = (payload) => (payload?.features || []).map((f) => {
+    const signs = (payload) => listOf(payload?.features).map((f) => {
       const at = onRoute(f);
       if (!at || at.p.status !== "DISPLAYING_MESSAGE") return null;
       const lines = (at.p.pages || []).flatMap((pg) => pg.lines || []).filter((l) => l && String(l).trim());
@@ -310,7 +336,7 @@
     // landmark inside the stretch (or the nearest one for a short stretch).
     const chains = (payload) => {
       const points = [];
-      (payload?.features || []).forEach((f) => {
+      listOf(payload?.features).forEach((f) => {
         const p = f?.properties || {};
         const text = stripTags(p.tooltip || p.title);
         if (!routeStart.test(text)) return;
@@ -348,9 +374,9 @@
     };
 
     const jobs = [];
-    if (src.cctv !== false) jobs.push(loadHashed(base, "cameras", "", "COtrip cameras", cameras, errors).then((v) => ["cams", v]));
-    if (src.cms !== false) jobs.push(loadHashed(base, "signs", "", "COtrip signs", signs, errors).then((v) => ["signs", v]));
-    if (src.chains) jobs.push(loadHashed(base, "events", "eventClassifications=chainLaws", "COtrip chain/traction law", chains, errors).then((v) => ["chains", v]));
+    if (src.cctv !== false) jobs.push(loadHashed(base, "cameras", "", "cams", "COtrip cameras", cameras, errors).then((v) => ["cams", v]));
+    if (src.cms !== false) jobs.push(loadHashed(base, "signs", "", "signs", "COtrip signs", signs, errors).then((v) => ["signs", v]));
+    if (src.chains) jobs.push(loadHashed(base, "events", "eventClassifications=chainLaws", "chains", "COtrip chain/traction law", chains, errors).then((v) => ["chains", v]));
     const out = { cams: [], signs: [], chains: [], errors };
     for (const [key, items] of await Promise.all(jobs)) out[key].push(...items);
     return out;
@@ -409,8 +435,8 @@
       .filter(Boolean);
 
     const jobs = [];
-    if (src.cctv !== false) jobs.push(loadFeed(`${base}/GetCameraInfo`, "NMRoads cameras", cameras, errors).then((v) => ["cams", v]));
-    if (src.cms !== false) jobs.push(loadFeed(`${base}/GetMessageSigns`, "NMRoads signs", signs, errors).then((v) => ["signs", v]));
+    if (src.cctv !== false) jobs.push(loadFeed(`${base}/GetCameraInfo`, "cams", "NMRoads cameras", cameras, errors).then((v) => ["cams", v]));
+    if (src.cms !== false) jobs.push(loadFeed(`${base}/GetMessageSigns`, "signs", "NMRoads signs", signs, errors).then((v) => ["signs", v]));
     const out = { cams: [], signs: [], chains: [], errors };
     for (const [key, items] of await Promise.all(jobs)) out[key].push(...items);
     return out;
@@ -435,10 +461,24 @@
 
   const ADAPTERS = { caltrans, cotrip, nmroads, static: staticCams };
 
-  const runSource = (src) => {
+  // Who publishes each live source, and where a driver can check it directly.
+  const AGENCIES = {
+    caltrans: { name: "Caltrans", site: "Caltrans QuickMap", url: "https://quickmap.dot.ca.gov/" },
+    cotrip: { name: "COtrip", site: "COtrip", url: "https://www.cotrip.org/" },
+    nmroads: { name: "NMRoads", site: "NMRoads", url: "https://www.nmroads.com/" }
+  };
+
+  const runSource = async (src) => {
+    const failed = (detail) => ({
+      cams: [], signs: [], chains: [],
+      errors: ["cams", "signs", ...(src.chains ? ["chains"] : [])].map((kind) => ({ kind, label: src.type, detail, since: null }))
+    });
     const adapter = ADAPTERS[src.type];
-    if (!adapter) return Promise.resolve({ cams: [], signs: [], chains: [], errors: [`unknown source type "${src.type}"`] });
-    return adapter(src).catch((err) => ({ cams: [], signs: [], chains: [], errors: [`${src.type}: ${err.message}`] }));
+    const out = await (adapter
+      ? adapter(src).catch((err) => failed(err.message))
+      : failed("unknown source type"));
+    out.errors.forEach((e) => { e.agency = AGENCIES[src.type]; });
+    return out;
   };
 
   // ------------------------------------------------------------ rows
@@ -537,15 +577,16 @@
   };
 
   // A tire; wrapped in chains, with the level in the middle, while a restriction
-  // is posted, or with a check mark when there is none. All shapes are static.
+  // is posted, with a check mark when there is none, or a question mark when the
+  // status is unknown. All shapes are static.
   const tireIcon = (restricted, mark) => {
     const svg = svgEl("svg", { viewBox: "0 0 64 64", "aria-hidden": "true" }, "tire");
     svg.append(svgEl("circle", { cx: 32, cy: 32, r: 22 }, "ring"));
-    if (!restricted) {
+    if (!restricted && !mark) {
       svg.append(svgEl("path", { d: "M22 33l7 7 14-15" }, "mark"));
       return svg;
     }
-    for (let angle = 0; angle < 360; angle += 45) {
+    for (let angle = 0; restricted && angle < 360; angle += 45) {
       svg.append(svgEl("path", { d: "M24 6 40 14M40 6 24 14", transform: `rotate(${angle} 32 32)` }, "link"));
     }
     if (mark) {
@@ -557,20 +598,31 @@
   };
 
   // The tile under the pass name: the worst passenger level on the pass, trucks
-  // and directions in the detail line. No tile when no status was reported
-  // (no chain source, or the feed returned nothing or failed).
-  const renderChainTile = (chains, hasChainSource) => {
+  // and directions in the detail line. Green only when every chain feed loaded
+  // and reported no restriction; a gap in the data never looks like an all-clear.
+  // Pages with no chain source have no tile element.
+  const renderChainTile = (chains, errors) => {
     const tile = els.chainTile;
     if (!tile) return;
-    if (!hasChainSource || !chains.length) {
-      tile.classList.add("hidden");
-      els.elevSign?.classList.remove("slate");
-      return;
-    }
+    const failed = errors.filter((e) => e.kind === "chains");
+    const old = failed.filter((e) => e.since).map((e) => e.since);
     const all = summarize(chains);
     const bySide = SIDES.map((s) => summarize(chains.filter((p) => p.side === s || p.side === "both")));
     const trucksOnly = all.level === 0 && Boolean(all.truck?.showAlone);
     const restricted = all.level > 0 || trucksOnly;
+    if (!restricted && (failed.length || !chains.length)) {
+      const agency = failed[0]?.agency || AGENCIES[SEG.sources.find((s) => s.chains)?.type];
+      const line = el("span", "", [CHAIN_SCOPE, old.length === failed.length && old.length
+        ? `none posted at ${msStamp(Math.min(...old))}` : ""].filter(Boolean).map((s) => `${s} · `).join(""));
+      if (agency) line.append(outLink(`Check ${agency.site}`, agency.url));
+      const box = el("div");
+      box.append(el("b", "", "Chain status unavailable"), line);
+      tile.replaceChildren(tireIcon(false, "?"), box);
+      tile.className = "chainTile unknown";
+      tile.title = "";
+      els.elevSign?.classList.add("slate");
+      return;
+    }
     const caltransStyle = chains.every((p) => p.truck || /^R-\d$/.test(p.short));
     const detail = [];
     let title;
@@ -583,7 +635,7 @@
     } else {
       title = caltransStyle ? "Chains required" : all.passenger.label;
       if (bySide[0].level !== bySide[1].level) {
-        detail.push(SIDES.map((s, i) => `${SEG.sides[s].abbr} ${bySide[i].level ? bySide[i].passenger.short : caltransStyle ? "R-0" : "clear"}`).join(" · "));
+        detail.push(SIDES.map((s, i) => `${SEG.sides[s].abbr} ${bySide[i].level ? bySide[i].passenger.short : failed.length ? "unknown" : caltransStyle ? "R-0" : "clear"}`).join(" · "));
       } else if (caltransStyle) {
         detail.push(all.passenger.short);
       }
@@ -591,6 +643,8 @@
       const since = (all.level ? all.passenger : all.truck).since;
       if (since) detail.push(`since ${since}`);
     }
+    if (old.length) detail.push(`as of ${msStamp(Math.min(...old))}`);
+    if (failed.length > old.length) detail.push("some data missing");
     if (CHAIN_SCOPE) detail.unshift(CHAIN_SCOPE);
     const level = all.level || (trucksOnly ? 1 : 0);
     const mark = caltransStyle && all.level ? `R${all.level}` : "";
@@ -601,6 +655,39 @@
     tile.className = `chainTile ${level ? `r${level}` : "none"}`;
     tile.title = all.level ? ccTitle(all.passenger) : trucksOnly ? ccTitle(all.truck) : "";
     els.elevSign?.classList.toggle("slate", restricted);
+  };
+
+  // ------------------------------------------------------------ feed status
+
+  const KINDS = { chains: "chain status", cams: "cameras", signs: "message signs" };
+
+  // The banner under the header: what is missing and where to look instead,
+  // one line per agency, with the technical detail last.
+  const renderErrors = (errors) => {
+    const lines = [...new Set(errors.map((e) => e.agency))].map((agency) => {
+      const mine = errors.filter((e) => e.agency === agency);
+      const gone = Object.keys(KINDS).filter((k) => mine.some((e) => e.kind === k)).map((k) => KINDS[k]);
+      const what = gone.length > 1 ? `${gone.slice(0, -1).join(", ")} and ${gone[gone.length - 1]}` : gone[0];
+      const old = mine.filter((e) => e.since).map((e) => e.since);
+      const line = el("p");
+      line.append(el("b", "", `${agency ? `${agency.name} data isn't` : "Some data isn't"} fully loading: ${what}.`), " ");
+      if (old.length) line.append(`Older data from ${msStamp(Math.min(...old))} is shown where we have it. `);
+      if (agency) line.append(outLink(`Check ${agency.site}`, agency.url));
+      return line;
+    });
+    if (errors.length) lines.push(el("small", "", errors.map((e) => `${e.label}: ${e.detail}`).join(" | ")));
+    els.error.replaceChildren(...lines);
+    els.error.classList.toggle("hidden", !errors.length);
+  };
+
+  // The time moves only when everything loaded, so it never vouches for old data.
+  let lastFull = 0;
+  const renderUpdated = (errors, anything) => {
+    if (!errors.length) lastFull = Date.now();
+    els.updated.classList.toggle("warn", errors.length > 0);
+    els.lastUpdated.textContent = !errors.length ? `Updated ${msStamp(lastFull)}`
+      : !anything ? "Live data not loading"
+        : `Some data missing${lastFull ? ` · last full update ${msStamp(lastFull)}` : ""}`;
   };
 
   // "14 live traffic cameras"; the generic wording stays if nothing loaded.
@@ -806,13 +893,11 @@
 
       setCount(els.camCount, cams.length, "live traffic camera");
       setCount(els.cmsCount, signs.length, "message sign");
-      renderChainTile(chains, SEG.sources.some((s) => s.chains));
-      els.lastUpdated.textContent = `Updated ${new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+      renderChainTile(chains, errors);
+      renderUpdated(errors, cams.length + signs.length + chains.length > 0);
+      renderErrors(errors);
 
       render(buildRows(cams, signs, chains), Date.now());
-
-      els.error.textContent = errors.length ? `Some data could not be loaded: ${errors.join(" | ")}` : "";
-      els.error.classList.toggle("hidden", !errors.length);
     } finally {
       loading = false;
       lastLoad = Date.now();
@@ -834,18 +919,23 @@
   //
   // National Weather Service hourly forecast and warnings for the forecast
   // point in passes/<slug>.json ("summit", "nws"). It is independent of the
-  // camera/sign/chain load above: if it fails, the section stays hidden and
-  // nothing else changes.
+  // camera/sign/chain load above, and the two parts are independent of each
+  // other: a warning shows without a forecast, and a forecast without warnings.
 
   const WX = {
     box: $("summitWx"),
-    refreshMs: 15 * 60 * 1000,
+    refreshMs: 5 * 60 * 1000, // warnings: a snow squall can be over in half an hour
+    forecastMs: 15 * 60 * 1000,
+    maxAgeMs: 6 * 60 * 60 * 1000, // drop a forecast that couldn't be refreshed for this long
     hours: 12,
     // Warnings that matter on the road; advisories and watches are left out.
-    events: ["Winter Storm Warning", "Blizzard Warning", "Ice Storm Warning", "High Wind Warning"],
+    events: ["Snow Squall Warning", "Blizzard Warning", "Ice Storm Warning", "Winter Storm Warning", "High Wind Warning"],
     timer: 0,
     last: 0,
-    data: null
+    periods: [],
+    periodsAt: 0,
+    alerts: [],
+    alertsOk: true
   };
 
   const SVG_NS = "http://www.w3.org/2000/svg";
@@ -887,11 +977,24 @@
     return `${h}${parts.minute ? `:${String(parts.minute).padStart(2, "0")}` : ""} ${ap === "a" ? "AM" : "PM"}`;
   };
   const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const untilText = (iso, todayDate) => {
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  // YYYY-MM-DD at the summit now, using the UTC offset written in an NWS time.
+  const dateThere = (iso, ms) => {
+    const m = /([+-])(\d{2}):(\d{2})$/.exec(iso);
+    const offset = m ? (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + +m[3]) * 60 * 1000 : 0;
+    return new Date(ms + offset).toISOString().slice(0, 10);
+  };
+  // " until 7 PM", " until Tue 9 AM"; midnight belongs to the night before it,
+  // so 00:00 on Tuesday reads " until midnight Mon night" (or "tonight").
+  const untilText = (iso) => {
     const p = localParts(iso);
     if (!p) return "";
-    const day = p.date === todayDate ? "" : `${DAYS[new Date(`${p.date}T12:00:00Z`).getUTCDay()]} `;
-    return ` until ${day}${clock12(p)}`;
+    const midnight = !p.hour && !p.minute;
+    const today = dateThere(iso, Date.now());
+    const date = midnight ? dateThere(iso, Date.parse(iso) - DAY_MS) : p.date;
+    const day = DAYS[new Date(`${date}T12:00:00Z`).getUTCDay()];
+    if (midnight) return ` until midnight ${date === today ? "tonight" : `${day} night`}`;
+    return ` until ${date === today ? "" : `${day} `}${clock12(p)}`;
   };
 
   // Hours from the current one on. Values the feed leaves out stay null and are not drawn.
@@ -917,42 +1020,19 @@
       .filter(Boolean);
   };
 
-  const readWarning = (features, todayDate) => {
-    const hits = (features || [])
-      .map((f) => f.properties || {})
-      .filter((a) => WX.events.includes(a.event) && (a.status || "Actual") === "Actual");
-    if (!hits.length) return null;
-    // Longest-running first: that is the one still ahead the longest.
-    hits.sort((a, b) => Date.parse(b.ends || b.expires || 0) - Date.parse(a.ends || a.expires || 0));
-    const a = hits[0];
-    return { text: `${a.event}${untilText(a.ends || a.expires, todayDate)}` };
-  };
+  const alertEnd = (a) => a.ends || a.expires || "";
 
-  const nwsJson = async (url) => {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    return response.json();
-  };
+  // One line per kind of warning, in WX.events order (most sudden first), each
+  // with its latest end time.
+  const readWarnings = (alerts) => WX.events.map((event) => {
+    const hits = alerts.filter((a) => a.event === event && (a.status || "Actual") === "Actual");
+    if (!hits.length) return "";
+    hits.sort((a, b) => (Date.parse(alertEnd(b)) || 0) - (Date.parse(alertEnd(a)) || 0));
+    return `${event}${untilText(alertEnd(hits[0]))}`;
+  }).filter(Boolean);
 
-  const renderWeather = ({ hours, warning }) => {
-    const { lat, lon } = WX.box.dataset;
-    const link = `https://forecast.weather.gov/MapClick.php?lat=${lat}&lon=${lon}`;
+  const forecastStrip = (hours) => {
     const nowH = hours[0];
-    const shown = [];
-
-    if (warning) {
-      const bar = el("div", "wxWarn");
-      bar.setAttribute("role", "status");
-      bar.appendChild(el("span", "", `\u26A0 ${warning.text}`));
-      const more = el("a", "", "Details \u2197");
-      more.href = link;
-      more.rel = "noopener";
-      bar.appendChild(more);
-      shown.push(bar);
-    }
-
-    shown.push(el("p", "wxTitle", "Summit forecast"));
-
     const strip = el("div", "wxStrip");
     const now = el("div", "wxNow");
     now.appendChild(el("span", "big", `${nowH.temp}\u00B0`));
@@ -978,17 +1058,33 @@
       list.appendChild(cell);
     }
     strip.appendChild(list);
-    shown.push(strip);
+    return strip;
+  };
 
-    const src = el("p", "wxSrc", "National Weather Service forecast \u00B7 % is chance of precipitation \u00B7 ");
-    const full = el("a", "", "Full forecast \u2197");
-    full.href = link;
-    full.rel = "noopener";
-    src.appendChild(full);
+  const renderWeather = (hours, warnings) => {
+    const { lat, lon } = WX.box.dataset;
+    const link = `https://forecast.weather.gov/MapClick.php?lat=${lat}&lon=${lon}`;
+    const shown = [];
+
+    for (const warning of warnings) {
+      const bar = el("div", "wxWarn");
+      bar.setAttribute("role", "status");
+      bar.appendChild(el("span", "", `\u26A0 ${warning}`));
+      bar.appendChild(outLink("Details", link));
+      shown.push(bar);
+    }
+
+    if (hours.length) shown.push(el("p", "wxTitle", "Summit forecast"), forecastStrip(hours));
+
+    const src = el("p", "wxSrc", hours.length
+      ? "National Weather Service forecast \u00B7 % is chance of precipitation \u00B7 "
+      : "National Weather Service \u00B7 the hourly forecast isn't loading \u00B7 ");
+    if (!WX.alertsOk) src.append("Weather warnings aren't loading \u00B7 ");
+    src.appendChild(outLink("Full forecast", link));
     shown.push(src);
 
     WX.box.replaceChildren(...shown);
-    WX.box.classList.remove("hidden");
+    WX.box.classList.toggle("hidden", !hours.length && !warnings.length);
   };
 
   async function loadWeather() {
@@ -998,19 +1094,26 @@
     const { lat, lon, wfo, x, y } = WX.box.dataset;
     const point = `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
     try {
+      const wantForecast = Date.now() - WX.periodsAt > WX.forecastMs - 1000;
       const [fc, al] = await Promise.allSettled([
-        nwsJson(`https://api.weather.gov/gridpoints/${wfo}/${x},${y}/forecast/hourly`),
-        nwsJson(`https://api.weather.gov/alerts/active?point=${point}`)
+        wantForecast ? getJson(`https://api.weather.gov/gridpoints/${wfo}/${x},${y}/forecast/hourly`) : null,
+        getJson(`https://api.weather.gov/alerts/active?point=${point}`)
       ]);
-      if (fc.status === "fulfilled") {
-        const hours = readHours(fc.value?.properties?.periods);
-        const todayDate = hours[0]?.parts.date;
-        // A failed alerts request shows the strip without a banner.
-        const warning = al.status === "fulfilled" ? readWarning(al.value?.features, todayDate) : null;
-        WX.data = hours.length ? { hours, warning } : null;
+      const periods = fc.status === "fulfilled" && fc.value?.properties?.periods;
+      if (Array.isArray(periods)) {
+        WX.periods = periods;
+        WX.periodsAt = Date.now();
       }
-      // On a failed refresh the last good forecast stays up; with none, the section stays hidden.
-      if (WX.data) renderWeather(WX.data);
+      if (al.status === "fulfilled" && Array.isArray(al.value?.features)) {
+        WX.alerts = al.value.features.map((f) => f.properties || {});
+        WX.alertsOk = true;
+      } else {
+        WX.alertsOk = false;
+        // Keep the last known warnings until they run out.
+        WX.alerts = WX.alerts.filter((a) => !(Date.parse(alertEnd(a)) <= Date.now()));
+      }
+      const fresh = Date.now() - WX.periodsAt < WX.maxAgeMs;
+      renderWeather(fresh ? readHours(WX.periods) : [], readWarnings(WX.alerts));
     } catch {
       /* never let weather affect the rest of the page */
     } finally {

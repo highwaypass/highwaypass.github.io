@@ -23,7 +23,7 @@
   <link rel="preload" href="../assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/site.css?v=ebb3b3a8a3">
-  <link rel="stylesheet" href="../assets/corridor.css?v=cf34a79cad">
+  <link rel="stylesheet" href="../assets/corridor.css?v=211a80bcf6">
   <script data-goatcounter="https://highwaypass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -38,6 +38,7 @@
       </div>
       <div class="passStatus"><div class="elevSign" id="elevSign" role="img" aria-label="Elevation 4500 feet"><small>ELEVATION</small><b>4500 ft</b></div></div>
     </header>
+    <div id="error" class="error hidden" role="status"></div>
 <section class="wx hidden" id="summitWx" aria-label="Summit forecast" data-lat="46.64" data-lon="-121.393" data-wfo="PDT" data-x="56" data-y="160"></section>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="sky-clear-day" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol><symbol id="sky-clear-night" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></symbol><symbol id="sky-cloudy" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 10a4 4 0 0 1-.5 8z" fill="currentColor"/></symbol><symbol id="sky-partly-day" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3.2" fill="currentColor"/><path d="M8 1.5v1.8M1.5 8h1.8M3.4 3.4l1.3 1.3M12.6 3.4l-1.3 1.3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/><path d="M9 20a3.7 3.7 0 0 1-.4-7.4A5 5 0 0 1 18 13.5a3.3 3.3 0 0 1-.4 6.5z" fill="currentColor"/></symbol><symbol id="sky-partly-night" viewBox="0 0 24 24"><path d="M12.5 8.5A5 5 0 0 1 6 2.6a5 5 0 1 0 6.5 5.9z" fill="currentColor"/><path d="M9 20a3.7 3.7 0 0 1-.4-7.4A5 5 0 0 1 18 13.5a3.3 3.3 0 0 1-.4 6.5z" fill="currentColor"/></symbol><symbol id="sky-fog" viewBox="0 0 24 24"><path d="M3 8h18M5 12h14M3 16h18M7 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol><symbol id="sky-rain" viewBox="0 0 24 24"><path d="M7 14a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 6a4 4 0 0 1-.5 8z" fill="currentColor"/><path d="M8 17l-1 3M12.5 17l-1 3M17 17l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="sky-snow" viewBox="0 0 24 24"><path d="M7 13.5a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 5.5a4 4 0 0 1-.5 8z" fill="currentColor"/><g fill="currentColor"><circle cx="8" cy="18" r="1.4"/><circle cx="12.5" cy="20" r="1.4"/><circle cx="17" cy="18" r="1.4"/></g></symbol><symbol id="sky-sleet" viewBox="0 0 24 24"><path d="M7 13.5a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 5.5a4 4 0 0 1-.5 8z" fill="currentColor"/><circle cx="8" cy="18.5" r="1.4" fill="currentColor"/><path d="M13 17l-1 3M17.5 17l-1 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol><symbol id="sky-thunder" viewBox="0 0 24 24"><path d="M7 13a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 5a4 4 0 0 1-.5 8z" fill="currentColor"/><path d="M12.5 12l-3 5h3l-1.5 5 5-7h-3.2l1.7-3z" fill="currentColor" stroke="var(--surface-strong)" stroke-width=".8" stroke-linejoin="round"/></symbol><symbol id="sky-wind" viewBox="0 0 24 24"><path d="M3 9h11a2.6 2.6 0 1 0-2.6-2.6M3 14h15a2.6 2.6 0 1 1-2.6 2.6M3 19h7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></symbol></svg>
 
@@ -47,7 +48,6 @@
       <div>Westbound Web Cams</div>
     </div>
     <section id="corridorRows"></section>
-    <div id="error" class="error hidden" role="status"></div>
     <noscript><p class="error">This page needs JavaScript to load the live camera and sign feeds.</p></noscript>
 
     <section class="passInfo" aria-labelledby="aboutPassHeading">
@@ -90,6 +90,6 @@
     </footer>
   </main>
   <script id="segment" type="application/json">{"heading":"US 12 Eastbound / Westbound: Packwood to SR 410 (White Pass)","route":"US-12","axis":"lon","order":"asc","bbox":{"minLat":46.57,"maxLat":46.78,"minLon":-121.69,"maxLon":-120.75},"sides":{"left":{"key":"east","label":"Eastbound","abbr":"EB","direction":["EAST","E"],"tokens":["EB","E/B","EASTBOUND"]},"right":{"key":"west","label":"Westbound","abbr":"WB","direction":["WEST","W"],"tokens":["WB","W/B","WESTBOUND"]}},"landmarks":[{"name":"Packwood","hint":"MP 131","lat":46.606,"lon":-121.67},{"name":"White Pass","hint":"Summit · 4,500 ft","lat":46.6373,"lon":-121.393},{"name":"SR 410 junction","hint":"MP 185","lat":46.747,"lon":-120.79}],"sources":[{"type":"static","label":"WSDOT cameras","origin":"https://wsdot.com/travel/real-time/service/api/Camera","checkedOn":"2026-12-16","note":"Coordinates come from WSDOT's mountain pass report; 2 other cameras between MP 130 and 186 are placed by milepost.","cameras":[{"title":"US 12 at MP 130.51: Packwood","image":"https://images.wsdot.wa.gov/sw/012vc13051.jpg","lat":46.606,"lon":-121.67,"side":"both","mp":130.51},{"title":"US 12 at MP 150.9: White Pass Summit","image":"https://images.wsdot.wa.gov/sc/012vc15095.jpg","lat":46.637262,"lon":-121.392994,"side":"east","mp":150.95},{"title":"US 12 at MP 185.5: SR 410 Interchange","image":"https://images.wsdot.wa.gov/sc/012VC18546.jpg","lat":46.747,"lon":-120.79,"side":"east","mp":185.46}],"snapshot":{"provider":"wsdot","passId":12,"route":"012","minMP":130,"maxMP":186,"anchors":[[130.51,46.606,-121.67],[185.46,46.747,-120.79]]}}],"links":[{"label":"WSDOT White Pass report (traction and chain requirements)","url":"https://wsdot.com/travel/real-time/mountainpasses/white"},{"label":"Nearby: Manastash Ridge (I-82)","url":"../manastash-ridge/"}]}</script>
-  <script src="../assets/corridor.js?v=d1c9e668b9"></script>
+  <script src="../assets/corridor.js?v=68a0ed4292"></script>
 </body>
 </html>

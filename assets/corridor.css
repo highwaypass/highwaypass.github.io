@@ -337,6 +337,39 @@
   background: var(--accent);
 }
 
+/* Some feed didn't load: the dot turns amber and the time stops moving. */
+.updated.warn {
+  color: var(--warn-ink);
+  font-weight: 600;
+  white-space: normal;
+}
+
+.updated.warn i {
+  flex: none;
+  background: var(--accent-2);
+}
+
+/* The banner sits between the header card and the forecast. */
+#error {
+  margin: 10px 0 0;
+}
+
+#error p {
+  margin: 0 0 2px;
+}
+
+#error a {
+  color: inherit;
+  white-space: nowrap;
+}
+
+#error small {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  opacity: 0.85;
+  overflow-wrap: anywhere;
+}
+
 .passCard {
   display: flex;
   align-items: center;
@@ -437,6 +470,10 @@
   background: color-mix(in srgb, var(--tc) 13%, transparent);
 }
 
+/* Status not known: never green. */
+.chainTile.unknown { --tc: var(--ink-soft); }
+.chainTile.unknown .level { font-size: 26px; }
+.chainTile.unknown a { white-space: nowrap; }
 .chainTile.r1 { --tc: var(--cc-r1); }
 .chainTile.r2 { --tc: var(--cc-r2); }
 .chainTile.r3 { --tc: var(--cc-r3); }
