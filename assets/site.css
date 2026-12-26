@@ -222,6 +222,15 @@ h1 {
   text-overflow: ellipsis;
 }
 
+/* Second line of a page heading: what the page is ("I-80 road conditions"). */
+.h1Line {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: max(0.55em, 0.85rem);
+  letter-spacing: 0;
+}
+
 .statusStrip {
   display: flex;
   align-items: center;
