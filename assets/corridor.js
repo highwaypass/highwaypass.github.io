@@ -1113,13 +1113,16 @@
     refreshMs: 5 * 60 * 1000, // warnings: a snow squall can be over in half an hour
     forecastMs: 15 * 60 * 1000,
     maxAgeMs: 6 * 60 * 60 * 1000, // drop a forecast that couldn't be refreshed for this long
-    hours: 12,
+    hours: 12, // the current hour and the next 11
+    phoneHours: 6, // of the next hours, how many a phone shows (corridor.css hides the rest)
+    strongGust: 40, // mph, highlighted from here on
     // Warnings that matter on the road; advisories and watches are left out.
     events: ["Snow Squall Warning", "Blizzard Warning", "Ice Storm Warning", "Winter Storm Warning", "High Wind Warning"],
     timer: 0,
     last: 0,
     periods: [],
     periodsAt: 0,
+    grid: {},
     alerts: [],
     alertsOk: true
   };
@@ -1129,7 +1132,7 @@
   const skyIcon = (name) => {
     const svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("class", "sky");
-    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("viewBox", "0 0 32 32");
     svg.setAttribute("aria-hidden", "true");
     const use = document.createElementNS(SVG_NS, "use");
     use.setAttribute("href", `#sky-${name}`);
@@ -1183,9 +1186,26 @@
     return ` until ${date === today ? "" : `${day} `}${clock12(p)}`;
   };
 
+  // The grid data behind the forecast (gusts, feels-like, snowfall, visibility) comes as
+  // {validTime: "2026-12-26T18:00:00+00:00/PT6H", value} blocks, in metric units.
+  const gridBlocks = (name) => (WX.grid[name]?.values || []).map(({ validTime, value }) => {
+    const [from, length] = String(validTime).split("/");
+    const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?$/.exec(length || "");
+    const start = Date.parse(from);
+    if (!m || !Number.isFinite(start) || !Number.isFinite(value)) return null;
+    return { start, end: start + ((+m[1] || 0) * 1440 + (+m[2] || 0) * 60 + (+m[3] || 0)) * 60 * 1000, value };
+  }).filter(Boolean);
+  const gridAt = (blocks, ms) => {
+    const hit = blocks.find((b) => b.start <= ms && ms < b.end);
+    return hit ? hit.value : null;
+  };
+  const converted = (value, fn) => (value === null ? null : fn(value));
+
   // Hours from the current one on. Values the feed leaves out stay null and are not drawn.
   const readHours = (periods) => {
     const now = Date.now();
+    const gusts = gridBlocks("windGust");
+    const feels = gridBlocks("apparentTemperature");
     return (periods || [])
       .filter((p) => Date.parse(p.endTime) > now)
       .slice(0, WX.hours)
@@ -1193,13 +1213,18 @@
         const parts = localParts(p.startTime);
         if (!parts || !Number.isFinite(p.temperature)) return null;
         const pop = p.probabilityOfPrecipitation?.value;
+        const start = Date.parse(p.startTime);
         return {
           parts,
+          start,
+          end: Date.parse(p.endTime),
+          endParts: localParts(p.endTime),
+          gust: converted(gridAt(gusts, start), (v) => Math.round(v * 0.621371)),
+          feels: converted(gridAt(feels, start), (v) => Math.round(v * 1.8 + 32)),
           temp: Math.round(p.temperature),
           pop: Number.isFinite(pop) ? Math.round(pop) : null,
           text: p.shortForecast || "",
           sky: skyName(p.shortForecast, p.isDaytime !== false),
-          snow: /snow|flurr|blizzard/i.test(p.shortForecast || ""),
           wind: [p.windDirection, p.windSpeed].filter(Boolean).join(" ")
         };
       })
@@ -1217,33 +1242,132 @@
     return `${event}${untilText(alertEnd(hits[0]))}`;
   }).filter(Boolean);
 
-  const forecastStrip = (hours) => {
-    const nowH = hours[0];
-    const strip = el("div", "wxStrip");
-    const now = el("div", "wxNow");
-    now.appendChild(el("span", "big", `${nowH.temp}\u00B0`));
-    const text = el("span", "wxText");
-    if (nowH.text) text.appendChild(el("b", "", nowH.text));
-    if (nowH.wind) {
-      if (nowH.text) text.appendChild(document.createElement("br"));
-      text.appendChild(document.createTextNode(`Wind ${nowH.wind}`));
-    }
-    now.appendChild(text);
-    strip.appendChild(now);
+  const WET = { snow: "Snow", rain: "Rain", sleet: "Wintry mix", thunder: "Thunderstorms" };
 
-    const list = el("div", "wxHours");
-    for (const h of hours) {
-      const cell = el("div", `wxH${h.snow ? " snow" : ""}`);
-      cell.title = h.text;
-      cell.appendChild(el("div", "", clock12(h.parts, true)));
-      const icon = el("div", "i");
-      icon.appendChild(skyIcon(h.sky));
-      cell.appendChild(icon);
-      cell.appendChild(el("div", "t", `${h.temp}\u00B0`));
-      if (h.pop !== null) cell.appendChild(el("div", "", `${h.pop}%`));
-      list.appendChild(cell);
+  // When snow or rain stops or starts. "Chance", "isolated" and "scattered" hours are
+  // not promised as snow or rain; they are named as a chance when there is nothing surer.
+  const wetFact = (hours) => {
+    const sure = (h) => WET[h.sky] && !/chance|isolated|scattered/i.test(h.text);
+    const last = hours[hours.length - 1];
+    const now = hours[0];
+    if (sure(now)) {
+      const stop = hours.find((h) => h.sky !== now.sky || !sure(h));
+      return [`${WET[now.sky]} ${stop ? "until" : "past"}`, clock12(stop ? stop.parts : last.endParts)];
     }
-    strip.appendChild(list);
+    const next = hours.find(sure);
+    if (next) return [`${WET[next.sky]} from`, clock12(next.parts)];
+    const maybe = hours.find((h) => WET[h.sky]);
+    if (!maybe) return ["Dry until", clock12(last.endParts)];
+    return [`Chance of ${WET[maybe.sky].toLowerCase()}`, maybe === now ? "now" : `from ${clock12(maybe.parts)}`];
+  };
+
+  // Snowfall from now to the end of the last hour. Blocks are up to 6 hours long, so a
+  // block that is only partly inside counts by its share. No total if any time is missing.
+  const snowFact = (hours) => {
+    const from = Date.now();
+    const last = hours[hours.length - 1];
+    let mm = 0;
+    let covered = 0;
+    for (const b of gridBlocks("snowfallAmount")) {
+      const inside = Math.min(b.end, last.end) - Math.max(b.start, from);
+      if (inside <= 0) continue;
+      covered += inside;
+      mm += b.value * inside / (b.end - b.start);
+    }
+    const inches = mm / 25.4;
+    if (covered < last.end - from - 60 * 1000 || inches < 0.1) return null;
+    return ["New snow", `${inches < 1 ? "under 1" : `about ${Math.round(inches)}`} in by ${clock12(last.endParts)}`];
+  };
+
+  const gustFact = (hours) => {
+    const known = hours.filter((h) => h.gust !== null);
+    if (!known.length) return null;
+    const top = known.reduce((a, b) => (b.gust > a.gust ? b : a));
+    return ["Top gust", `${top.gust} mph ${top === hours[0] ? "now" : `at ${clock12(top.parts)}`}`];
+  };
+
+  // Many NWS offices leave visibility out.
+  const visibilityFact = (hours) => {
+    const m = gridAt(gridBlocks("visibility"), hours[0].start);
+    if (m === null) return null;
+    const mi = m / 1609.344;
+    const quarters = Math.round(mi * 4);
+    const text = mi < 0.2 ? "under \u00BC"
+      : quarters < 4 ? ["", "\u00BC", "\u00BD", "\u00BE"][quarters]
+      : mi < 3 ? String(Math.round(mi * 2) / 2)
+      : String(Math.round(mi));
+    return ["Visibility", `${text} mi`];
+  };
+
+  const nowPanel = (h) => {
+    const now = el("div", "wxNow");
+    now.appendChild(el("small", "", "Summit now \u00B7 forecast"));
+    const row = el("div", "wxNowRow");
+    row.append(skyIcon(h.sky), el("span", "big", `${h.temp}\u00B0`));
+    const text = el("div", "wxText");
+    if (h.text) text.appendChild(el("b", "", h.text));
+    if (h.feels !== null) text.appendChild(el("span", "", `Feels ${h.feels}\u00B0`));
+    if (h.wind) text.appendChild(el("span", "", `Wind ${h.wind}`));
+    if (h.gust !== null) text.appendChild(el("span", "", `Gusts ${h.gust} mph`));
+    row.appendChild(text);
+    now.appendChild(row);
+    return now;
+  };
+
+  // The next hours: a row of blocks, one per run of hours with the same forecast, above
+  // one column of numbers per hour.
+  const hourGrid = (hours) => {
+    const grid = el("div", "wxHours");
+    grid.style.setProperty("--hours", hours.length);
+    grid.style.setProperty("--hours-phone", Math.min(hours.length, WX.phoneHours));
+    const anyPop = hours.some((h) => h.pop !== null);
+    const anyGust = hours.some((h) => h.gust !== null);
+
+    grid.appendChild(el("div", "wxCorner"));
+    for (let i = 0, n; i < hours.length; i += n) {
+      const h = hours[i];
+      n = 1;
+      while (hours[i + n] && hours[i + n].text === h.text && hours[i + n].sky === h.sky) n += 1;
+      const onPhone = Math.max(0, Math.min(n, WX.phoneHours - i));
+      const block = el("div", ["wxBlock", WET[h.sky] && "wet", n < 2 && "one",
+        !onPhone && "offPhone", onPhone < 2 && "onePhone"].filter(Boolean).join(" "));
+      block.style.setProperty("--span", n);
+      block.style.setProperty("--span-phone", onPhone || 1);
+      block.setAttribute("role", "img");
+      block.setAttribute("aria-label", `${h.text} from ${clock12(h.parts)}`);
+      block.title = h.text;
+      block.append(skyIcon(h.sky), el("b", "", h.text));
+      grid.appendChild(block);
+    }
+
+    const names = el("div", "wxRows");
+    if (anyPop) names.appendChild(el("span", "", "Precip"));
+    if (anyGust) names.appendChild(el("span", "", "Gust mph"));
+    grid.appendChild(names);
+    hours.forEach((h, i) => {
+      const cell = el("div", `wxH${i < WX.phoneHours ? "" : " offPhone"}`);
+      cell.append(el("span", "", clock12(h.parts, true)), el("b", "", `${h.temp}\u00B0`));
+      if (anyPop) cell.appendChild(el("span", "", h.pop === null ? "\u2013" : `${h.pop}%`));
+      if (anyGust) cell.appendChild(el("span", h.gust >= WX.strongGust ? "strong" : "", h.gust === null ? "\u2013" : String(h.gust)));
+      grid.appendChild(cell);
+    });
+    return grid;
+  };
+
+  const forecastStrip = (hours, src) => {
+    const strip = el("div", "wxStrip");
+    const main = el("div", "wxMain");
+    const facts = el("div", "wxFacts");
+    for (const fact of [wetFact(hours), snowFact(hours), gustFact(hours), visibilityFact(hours)]) {
+      if (!fact) continue;
+      const item = el("span", "", `${fact[0]} `);
+      item.appendChild(el("b", "", fact[1]));
+      facts.appendChild(item);
+    }
+    main.appendChild(facts);
+    if (hours.length > 1) main.appendChild(hourGrid(hours.slice(1)));
+    main.appendChild(src);
+    strip.append(nowPanel(hours[0]), main);
     return strip;
   };
 
@@ -1260,14 +1384,16 @@
       shown.push(bar);
     }
 
-    if (hours.length) shown.push(el("p", "wxTitle", "Summit forecast"), forecastStrip(hours));
-
-    const src = el("p", "wxSrc", hours.length
-      ? "National Weather Service forecast \u00B7 % is chance of precipitation \u00B7 "
-      : "National Weather Service \u00B7 the hourly forecast isn't loading \u00B7 ");
+    const src = el("p", "wxSrc", hours.length ? "" : "National Weather Service \u00B7 the hourly forecast isn't loading \u00B7 ");
+    if (hours.length) {
+      const gusts = hours.some((h) => h.gust !== null) ? "last row: gusts, mph \u00B7 " : "";
+      const agency = el("abbr", "", "NWS");
+      agency.title = "National Weather Service";
+      src.append(el("span", "wxLegend", `% is chance of precipitation \u00B7 ${gusts}`), agency, " \u00B7 ");
+    }
     if (!WX.alertsOk) src.append("Weather warnings aren't loading \u00B7 ");
     src.appendChild(outLink("Full forecast", link));
-    shown.push(src);
+    shown.push(hours.length ? forecastStrip(hours, src) : src);
 
     WX.box.replaceChildren(...shown);
     WX.box.classList.toggle("hidden", !hours.length && !warnings.length);
@@ -1281,15 +1407,18 @@
     const point = `${Number(lat).toFixed(4)},${Number(lon).toFixed(4)}`;
     try {
       const wantForecast = Date.now() - WX.periodsAt > WX.forecastMs - 1000;
-      const [fc, al] = await Promise.allSettled([
-        wantForecast ? getJson(`https://api.weather.gov/gridpoints/${wfo}/${x},${y}/forecast/hourly`) : null,
-        getJson(`https://api.weather.gov/alerts/active?point=${point}`)
+      const grid = `https://api.weather.gov/gridpoints/${wfo}/${x},${y}`;
+      const [fc, al, gd] = await Promise.allSettled([
+        wantForecast ? getJson(`${grid}/forecast/hourly`) : null,
+        getJson(`https://api.weather.gov/alerts/active?point=${point}`),
+        wantForecast ? getJson(grid) : null // extras only: the forecast shows without it
       ]);
       const periods = fc.status === "fulfilled" && fc.value?.properties?.periods;
       if (Array.isArray(periods)) {
         WX.periods = periods;
         WX.periodsAt = Date.now();
       }
+      if (gd.status === "fulfilled" && gd.value?.properties) WX.grid = gd.value.properties;
       if (al.status === "fulfilled" && Array.isArray(al.value?.features)) {
         WX.alerts = al.value.features.map((f) => f.properties || {});
         WX.alertsOk = true;

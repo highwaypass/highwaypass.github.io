@@ -86,6 +86,12 @@
   --accent-border: #006b3f33;
   --accent-2: #f08a00;
   --wx-snow: #2f7fd01f;
+  --wx-cloud: #8a95a3;
+  --wx-wet: #1f78d1;
+  --wx-sun: #f2a100;
+  --wx-moon: #6b7a99;
+  --wx-gap: #ffffff;
+  --wx-strong: #b83a00;
   --warn-bg: #fff3e3;
   --warn-ink: #8a3b00;
   --warn-border: #f08a0066;
@@ -136,6 +142,12 @@
     --accent-bg: #3ccf8e14;
     --accent-border: #3ccf8e40;
     --wx-snow: #4a9af033;
+    --wx-cloud: #aab4c0;
+    --wx-wet: #6db5ff;
+    --wx-sun: #ffc23d;
+    --wx-moon: #b9c6e4;
+    --wx-gap: #1e2125;
+    --wx-strong: #ff9a3c;
     --warn-bg: #3a240a;
     --warn-ink: #ffc27a;
     --warn-border: #f08a0088;
